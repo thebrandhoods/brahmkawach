@@ -15,19 +15,20 @@ export type Service = {
   featured?: boolean;
   tag?: string;
   icon: ServiceIcon;
-  image: string;
-  imageAlt: string;
 };
 
-export type Crystal = {
+export type Bracelet = {
   slug: string;
   name: string;
   property: string;
   description: string;
-  tone: "amethyst" | "rose" | "tiger" | "citrine" | "labradorite";
+  image: string;
+  imageAlt: string;
+  tag?: string;
 };
 
 export type Reel = {
+  id: string;
   href: string;
   video: string;
   poster: string;
@@ -35,9 +36,19 @@ export type Reel = {
   topic: string;
 };
 
+export type RecognitionMoment = {
+  label: string;
+  title: string;
+  caption: string;
+  image: string;
+  imageAlt: string;
+};
+
 export const images = {
-  hero: "/images/hero-bracelet.jpg",
-  portrait: "/images/chandan-girdhar.jpg",
+  hero: "/images/bracelets/brahmkawach-package.jpeg",
+  portrait: "/images/chandan-girdhar.jpeg",
+  logo: "/images/satva-vastu-logo.png",
+  mark: "/images/satva-vastu-mark.png",
 } as const;
 
 export const instagramUrl = "https://www.instagram.com/chandangirdharbb";
@@ -61,7 +72,7 @@ export const whatsappMessageHref = (message: string) =>
 
 export const navigation = [
   { label: "Home", href: "#home" },
-  { label: "Crystals", href: "#shop" },
+  { label: "Bracelets", href: "#shop" },
   { label: "Consultations", href: "#consultations" },
   { label: "Reels", href: "#reels" },
   { label: "About", href: "#about" },
@@ -79,8 +90,6 @@ export const services: Service[] = [
     featured: true,
     tag: "Most booked",
     icon: "astrology",
-    image: "/images/services/astrology.jpg",
-    imageAlt: "Golden zodiac wheel engraved on a dark surface",
   },
   {
     slug: "tarot",
@@ -90,8 +99,6 @@ export const services: Service[] = [
     price: 500,
     compareAt: 600,
     icon: "tarot",
-    image: "/images/services/tarot.jpg",
-    imageAlt: "Tarot cards lit by warm candlelight",
   },
   {
     slug: "vastu",
@@ -100,8 +107,6 @@ export const services: Service[] = [
       "A room-by-room review of your home or workspace, with corrections you can actually make.",
     price: 5100,
     icon: "vastu",
-    image: "/images/services/vastu.jpg",
-    imageAlt: "Antique brass compass resting on a wooden surface",
   },
   {
     slug: "numerology",
@@ -111,8 +116,6 @@ export const services: Service[] = [
     price: 1100,
     compareAt: 2100,
     icon: "numerology",
-    image: "/images/services/numerology.jpg",
-    imageAlt: "Numbers arranged in a golden numerology chart",
   },
   {
     slug: "mobile-numerology",
@@ -122,8 +125,6 @@ export const services: Service[] = [
     price: 500,
     compareAt: 2100,
     icon: "mobile",
-    image: "/images/services/mobile-numerology.jpg",
-    imageAlt: "Glowing numbers on a mobile phone screen",
   },
   {
     slug: "relationship",
@@ -133,8 +134,6 @@ export const services: Service[] = [
     price: 1100,
     compareAt: 2100,
     icon: "relationship",
-    image: "/images/services/relationship.jpg",
-    imageAlt: "Silhouette of a couple at sunset",
   },
 ];
 
@@ -143,84 +142,162 @@ export const consultations = services.map((service) => ({
   href: `#service-${service.slug}`,
 }));
 
-export const crystals: Crystal[] = [
+export const bracelets: Bracelet[] = [
+  {
+    slug: "tigers-eye",
+    name: "Natural Tiger's Eye",
+    property: "A stone of courage & power",
+    description:
+      "A grounding stone for decisions. Traditionally worn to settle scattered energy and keep your attention on the next right step.",
+    image: "/images/bracelets/tigers-eye.jpeg",
+    imageAlt:
+      "Natural Tiger's Eye bracelet on a wooden table with polished tiger's eye stones",
+    tag: "Studio favourite",
+  },
+  {
+    slug: "pyrite",
+    name: "Natural Pyrite",
+    property: "A stone of wealth, willpower & protection",
+    description:
+      "A bright, grounding stone traditionally associated with confidence, steady effort and material clarity.",
+    image: "/images/bracelets/pyrite.jpeg",
+    imageAlt:
+      "Natural Pyrite bracelet on a brass tray with raw pyrite clusters",
+    tag: "Most asked",
+  },
   {
     slug: "amethyst",
     name: "Amethyst",
-    property: "Calm & clarity",
+    property: "A stone of calm & clarity",
     description:
       "A quiet stone for the overstimulated mind. Traditionally worn to steady the nerves, protect sleep and make room for intuition.",
-    tone: "amethyst",
+    image: "/images/bracelets/amethyst.jpeg",
+    imageAlt: "Amethyst bracelet on a pale surface with amethyst crystals",
   },
   {
     slug: "rose-quartz",
     name: "Rose Quartz",
-    property: "Love & harmony",
+    property: "A stone of love & healing",
     description:
       "The stone of the open heart. Worn to soften resentment, invite affection and make self-kindness a daily habit.",
-    tone: "rose",
+    image: "/images/bracelets/rose-quartz.jpeg",
+    imageAlt: "Rose Quartz bracelet on a pale surface with rose quartz stones",
   },
   {
-    slug: "tigers-eye",
-    name: "Tiger's Eye",
-    property: "Courage & focus",
+    slug: "green-aventurine",
+    name: "Green Aventurine",
+    property: "A stone of luck & opportunity",
     description:
-      "A grounding stone for decisions. Traditionally carried to settle scattered energy and hold your attention on the next right step.",
-    tone: "tiger",
+      "A hopeful green stone, traditionally carried for opportunity, easy growth and a lighter frame of mind.",
+    image: "/images/bracelets/aventurine.jpeg",
+    imageAlt:
+      "Green Aventurine bracelet on a linen cloth with green aventurine stones",
   },
   {
-    slug: "citrine",
-    name: "Citrine",
-    property: "Abundance",
+    slug: "black-tourmaline",
+    name: "Black Tourmaline",
+    property: "A stone of protection & grounding",
     description:
-      "Warm as late sunlight. Worn to lift low moods, encourage generosity and keep you receptive to opportunity.",
-    tone: "citrine",
+      "A protective stone for busy rooms and busy minds. Traditionally worn to settle energy and keep boundaries clear.",
+    image: "/images/bracelets/black-tourmaline.jpeg",
+    imageAlt:
+      "Black Tourmaline bracelet on a linen cloth with raw black tourmaline",
   },
   {
-    slug: "labradorite",
-    name: "Labradorite",
-    property: "Intuition",
+    slug: "seven-chakras",
+    name: "7 Chakras",
+    property: "A bracelet for balance & alignment",
     description:
-      "A stone for thresholds. Traditionally used to sharpen instinct, protect your energy and make change feel less like loss.",
-    tone: "labradorite",
+      "Seven stones, one bracelet. A balanced sequence of colours traditionally worn to keep the whole system in view.",
+    image: "/images/bracelets/seven-chakras.jpeg",
+    imageAlt:
+      "Seven chakra bracelet with multicoloured stones on a brass tray",
+  },
+  {
+    slug: "money-magnet",
+    name: "Money Magnet",
+    property: "A bracelet for wealth & prosperity",
+    description:
+      "A warm, confident combination traditionally worn for prosperity, willpower and the discipline that follows intention.",
+    image: "/images/bracelets/money-magnet.jpeg",
+    imageAlt:
+      "Money Magnet bracelet with tiger's eye and green stones on a brass tray",
   },
 ];
 
 export const reels: Reel[] = [
   {
-    href: "https://www.instagram.com/reel/DgDpE_NTPV4/",
+    id: "DgDpE_NTPV4",
+    href: "https://www.instagram.com/share/DUfWdyvdC",
     video: "/videos/reels/studio-diary.mp4",
     poster: "/images/reels/studio-diary.jpg",
-    title: "A day inside the studio",
+    title: "Inside the BrahmKawach studio",
     topic: "Studio diary",
   },
   {
-    href: "https://www.instagram.com/reel/DgNSMFGPjei/",
+    id: "DgNSMFGPjei",
+    href: "https://www.instagram.com/share/GG1BfQ8HT",
     video: "/videos/reels/vastu-building.mp4",
     poster: "/images/reels/vastu-building.jpg",
     title: "Built to Vastu, ready to lease",
-    topic: "Vastu",
+    topic: "Commercial Vastu",
   },
   {
-    href: "https://www.instagram.com/reel/DgLFRcOR4iB/",
+    id: "DgLFRcOR4iB",
+    href: "https://www.instagram.com/share/FVuhw_6gr",
     video: "/videos/reels/restaurant-revival.mp4",
     poster: "/images/reels/restaurant-revival.jpg",
-    title: "One year closed. Then Vastu.",
+    title: "From closed business to a new beginning",
     topic: "Case study",
   },
   {
-    href: "https://www.instagram.com/reel/Df5E75Os11M/",
+    id: "Df5E75Os11M",
+    href: "https://www.instagram.com/share/G4cAfbh9n",
     video: "/videos/reels/bracelet-fitting.mp4",
     poster: "/images/reels/bracelet-fitting.jpg",
     title: "Finding the right stone",
-    topic: "Crystals",
+    topic: "Bracelets",
+  },
+];
+
+export const recognition: RecognitionMoment[] = [
+  {
+    label: "Award",
+    title: "Iconic Peace Award Council",
+    caption: "Iconic Honorary Doctorate Award · 2025–26",
+    image: "/images/recognition/iconic-peace-award.jpeg",
+    imageAlt:
+      "Chandan Girdhar holding the Iconic Peace Award Council trophy and honorary doctorate certificate",
+  },
+  {
+    label: "Event",
+    title: "Astro Mahesh Conclave",
+    caption: "Times Internet · Season 1",
+    image: "/images/recognition/astro-mahesh-conclave.jpeg",
+    imageAlt:
+      "Chandan Girdhar at the Times Internet presents Astro Mahesh Conclave backdrop",
+  },
+  {
+    label: "Recognition",
+    title: "Astro Mahesh honour",
+    caption: "Honoured on stage at the conclave",
+    image: "/images/recognition/astro-mahesh-award.jpeg",
+    imageAlt: "Chandan Girdhar receiving the Astro Mahesh award on stage",
+  },
+  {
+    label: "Celebrity",
+    title: "With a celebrity guest",
+    caption: "At the BrahmKawach studio",
+    image: "/images/recognition/owner-with-celebrity.jpeg",
+    imageAlt:
+      "Chandan Girdhar with a celebrity guest holding BrahmKawach gift pouches",
   },
 ];
 
 export const promises = [
   {
     title: "One holistic view",
-    description: "Crystals, astrology and Vastu read together, not apart.",
+    description: "Bracelets, astrology and Vastu read together, not apart.",
     icon: "lotus",
   },
   {

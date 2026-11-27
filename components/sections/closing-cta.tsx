@@ -1,14 +1,20 @@
+import Image from "next/image";
 import {
   ArrowRight,
   Facebook,
   Instagram,
-  LotusMark,
   MapPin,
   Phone,
   WhatsApp,
   YouTube,
 } from "@/components/icons";
-import { contact, facebookUrl, instagramUrl, youtubeUrl } from "@/lib/content";
+import {
+  contact,
+  facebookUrl,
+  images,
+  instagramUrl,
+  youtubeUrl,
+} from "@/lib/content";
 
 export function ClosingCta() {
   return (
@@ -49,7 +55,7 @@ export function ClosingCta() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-            <a href="#consultations" className="btn btn-gold">
+            <a href="/consultations" className="btn btn-gold">
               Book a consultation
               <ArrowRight className="h-3.5 w-3.5" />
             </a>
@@ -87,7 +93,13 @@ export function ClosingCta() {
                   Satya Vastu Studio
                 </p>
               </div>
-              <LotusMark className="h-10 w-10 shrink-0 text-gold-300" />
+              <Image
+                src={images.mark}
+                alt=""
+                width={320}
+                height={210}
+                className="h-10 w-auto shrink-0 object-contain"
+              />
             </div>
 
             <div aria-hidden className="mt-6 h-px bg-cream-50/10" />

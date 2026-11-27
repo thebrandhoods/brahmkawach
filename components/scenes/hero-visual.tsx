@@ -6,6 +6,7 @@ import {
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from "react";
+import Image from "next/image";
 import {
   motion,
   useMotionTemplate,
@@ -15,7 +16,6 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { LotusMark } from "@/components/icons";
 import { Media } from "@/components/media";
 import { images } from "@/lib/content";
 
@@ -265,20 +265,20 @@ export function HeroVisual() {
                     transformPerspective: 1200,
                   }
             }
-            className="relative aspect-[3/4]"
+            className="relative aspect-square"
           >
             <div aria-hidden className="absolute -inset-2 border border-gold-300/20" />
             <div aria-hidden className="absolute -inset-5 border border-cream-50/10" />
             <div className="relative h-full overflow-hidden border border-gold-300/45 bg-forest-900 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.85)]">
               <Media
                 src={images.hero}
-                alt="Natural crystal bracelets arranged on a stone plinth with a green silk pouch"
+                alt="BrahmKawach bracelet pouch in green silk with a gold emblem"
                 sizes="(min-width: 1024px) 26vw, 70vw"
                 priority
                 tone="forest"
                 fallback={<BraceletScene />}
                 fill
-                imageClassName="object-cover"
+                imageClassName="object-contain p-2 sm:p-3"
               />
               <div
                 aria-hidden
@@ -343,7 +343,13 @@ export function HeroVisual() {
             strokeDasharray="1 4"
           />
         </svg>
-        <LotusMark className="absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 text-gold-300" />
+        <Image
+          src={images.mark}
+          alt=""
+          width={320}
+          height={210}
+          className="absolute left-1/2 top-1/2 h-6 w-auto -translate-x-1/2 -translate-y-1/2 object-contain"
+        />
       </div>
     </div>
   );

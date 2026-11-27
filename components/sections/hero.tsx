@@ -28,7 +28,7 @@ export function Hero() {
             style={{ animationDelay: "50ms" }}
           >
             <span aria-hidden className="h-px w-10 bg-gold-300/30" />
-            <span>Crystals · Astrology · Vastu</span>
+            <span>Bracelets · Astrology · Vastu</span>
           </div>
 
           <h1
@@ -60,7 +60,7 @@ export function Hero() {
             <a href="#shop" className="btn btn-gold">
               Explore the collection
             </a>
-            <a href="#consultations" className="link-quiet">
+            <a href="/consultations" className="link-quiet">
               Book a consultation
               <ArrowRight className="h-3.5 w-3.5" />
             </a>

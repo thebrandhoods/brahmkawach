@@ -1,9 +1,12 @@
+"use client";
+
+import Image from "next/image";
+import { usePathname } from "next/navigation";
 import {
   ArrowRight,
   ArrowUp,
   FacebookBrand,
   InstagramBrand,
-  LotusMark,
   MapPin,
   Phone,
   WhatsApp,
@@ -13,11 +16,10 @@ import {
   consultations,
   contact,
   facebookUrl,
+  images,
   instagramUrl,
   youtubeUrl,
 } from "@/lib/content";
-
-const currentYear = new Date().getFullYear();
 
 const socials = [
   { label: "Instagram", href: instagramUrl, Icon: InstagramBrand },
@@ -27,13 +29,18 @@ const socials = [
 
 const explore = [
   { label: "Home", href: "#home" },
-  { label: "Crystals", href: "#shop" },
-  { label: "Consultations", href: "#consultations" },
+  { label: "Bracelets", href: "#shop" },
+  { label: "Consultations", href: "/consultations" },
   { label: "Reels", href: "#reels" },
   { label: "About", href: "#about" },
 ] as const;
 
-export function SiteFooter() {
+export function SiteFooter({ year }: { year: number }) {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const sectionHref = (href: string) =>
+    isHome || !href.startsWith("#") ? href : `/${href}`;
+
   return (
     <footer
       id="contact"
@@ -48,16 +55,22 @@ export function SiteFooter() {
         <div className="grid gap-10 lg:grid-cols-[1.35fr_0.7fr_0.85fr_1fr] lg:gap-10">
           <div>
             <a
-              href="#home"
+              href={isHome ? "#home" : "/"}
               className="group flex items-center gap-3"
             >
-              <LotusMark className="h-10 w-10 text-gold-300 transition-transform duration-500 group-hover:rotate-6" />
+              <Image
+                src={images.mark}
+                alt=""
+                width={320}
+                height={210}
+                className="h-10 w-auto object-contain transition-transform duration-500 group-hover:scale-105"
+              />
               <span className="leading-none">
                 <span className="block font-display text-2xl tracking-wide">
                   BrahmKawach
                 </span>
                 <span className="mt-1.5 block text-[0.47rem] tracking-[0.32em] text-cream-50/50">
-                  BY SATYA VASTU STUDIO
+                  BY SATVA VASTU STUDIO
                 </span>
               </span>
             </a>
@@ -66,6 +79,14 @@ export function SiteFooter() {
               Natural crystal bracelets and private Vedic guidance from Satya
               Vastu Studio, New Delhi.
             </p>
+
+            <Image
+              src={images.logo}
+              alt="Satva Vastu Studio"
+              width={1881}
+              height={836}
+              className="mt-6 h-12 w-auto opacity-90"
+            />
 
             <p className="mt-6 flex items-center gap-3 text-[0.56rem] font-semibold uppercase tracking-[0.2em] text-gold-300/65">
               <span aria-hidden className="h-px w-6 bg-gold-300/35" />
@@ -81,7 +102,7 @@ export function SiteFooter() {
               {explore.map((item) => (
                 <li key={item.label}>
                   <a
-                    href={item.href}
+                    href={sectionHref(item.href)}
                     className="inline-flex min-h-8 items-center transition-colors hover:text-cream-50"
                   >
                     {item.label}
@@ -99,7 +120,7 @@ export function SiteFooter() {
               {consultations.map((item) => (
                 <li key={item.label}>
                   <a
-                    href={item.href}
+                    href={sectionHref(item.href)}
                     className="inline-flex min-h-8 items-center transition-colors hover:text-cream-50"
                   >
                     {item.label}
@@ -174,7 +195,7 @@ export function SiteFooter() {
             </div>
 
             <a
-              href="#consultations"
+              href="/consultations"
               className="mt-5 inline-flex min-h-11 items-center gap-1.5 text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-gold-200 transition-colors hover:text-gold-100"
             >
               Book a consultation
@@ -185,13 +206,13 @@ export function SiteFooter() {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-cream-50/10 pt-6 text-[0.72rem] text-cream-50/55 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {currentYear} BrahmKawach by Satya Vastu Studio. All rights
+            © {year} BrahmKawach by Satya Vastu Studio. All rights
             reserved.
           </p>
           <div className="flex items-center gap-5">
             <span>{contact.location}</span>
             <a
-              href="#home"
+              href={isHome ? "#home" : "/"}
               className="inline-flex min-h-8 items-center gap-1.5 transition-colors hover:text-cream-50"
             >
               Back to top

@@ -1,11 +1,12 @@
 "use client";
 
+import Image from "next/image";
+import { usePathname } from "next/navigation";
 import {
   ArrowRight,
   Close,
   Facebook,
   Instagram,
-  LotusMark,
   MapPin,
   WhatsApp,
   YouTube,
@@ -13,6 +14,7 @@ import {
 import {
   contact,
   facebookUrl,
+  images,
   instagramUrl,
   navigation,
   youtubeUrl,
@@ -27,6 +29,10 @@ export function MobileMenu({
   onClose: () => void;
 }) {
   const dialogRef = useDialog(open);
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const sectionHref = (href: string) =>
+    isHome || !href.startsWith("#") ? href : `/${href}`;
   useScrollLock(open);
 
   return (
@@ -43,12 +49,18 @@ export function MobileMenu({
       <div className="relative flex min-h-full flex-col">
         <div className="container-page flex h-[72px] shrink-0 items-center justify-between border-b border-cream-50/10">
           <a
-            href="#home"
+            href={isHome ? "#home" : "/"}
             onClick={onClose}
             className="flex items-center gap-3"
             aria-label="BrahmKawach — home"
           >
-            <LotusMark className="h-9 w-9 text-gold-300" />
+            <Image
+              src={images.mark}
+              alt=""
+              width={320}
+              height={210}
+              className="h-10 w-auto object-contain"
+            />
             <span className="leading-none">
               <span className="block font-display text-[1.35rem] leading-none tracking-wide">
                 BrahmKawach
@@ -78,7 +90,7 @@ export function MobileMenu({
             {navigation.map((item) => (
               <li key={item.label}>
                 <a
-                  href={item.href}
+                  href={sectionHref(item.href)}
                   onClick={onClose}
                   className="group flex items-center gap-4 py-4"
                 >
@@ -97,14 +109,14 @@ export function MobileMenu({
 
           <div className="mt-8 grid gap-3">
             <a
-              href="#consultations"
+              href="/consultations"
               onClick={onClose}
               className="btn btn-gold w-full"
             >
               Book a consultation
             </a>
             <a
-              href="#shop"
+              href={sectionHref("#shop")}
               onClick={onClose}
               className="btn btn-outline-light w-full"
             >

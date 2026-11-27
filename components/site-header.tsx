@@ -1,11 +1,12 @@
 "use client";
 
+import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ChevronDown,
   Instagram,
-  LotusMark,
   Menu,
   Search,
   WhatsApp,
@@ -15,6 +16,7 @@ import { SiteSearch } from "@/components/site-search";
 import {
   contact,
   formatPrice,
+  images,
   instagramUrl,
   navigation,
   services,
@@ -30,6 +32,10 @@ const sectionIds = [
 ] as const;
 
 export function SiteHeader() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const sectionHref = (href: string) =>
+    isHome || !href.startsWith("#") ? href : `/${href}`;
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [consultOpen, setConsultOpen] = useState(false);
@@ -183,16 +189,23 @@ export function SiteHeader() {
     >
       <div className="container-page flex h-[72px] items-center gap-4 lg:gap-8">
         <a
-          href="#home"
+          href={isHome ? "#home" : "/"}
           className="group flex shrink-0 items-center gap-3"
         >
-          <LotusMark className="h-9 w-9 text-gold-300 transition-transform duration-500 group-hover:rotate-6" />
+          <Image
+            src={images.mark}
+            alt=""
+            width={320}
+            height={210}
+            priority
+            className="h-10 w-auto object-contain transition-transform duration-500 group-hover:scale-105"
+          />
           <span className="leading-none">
             <span className="block font-display text-[1.35rem] leading-none tracking-wide">
               BrahmKawach
             </span>
             <span className="mt-1.5 block text-[0.47rem] font-medium tracking-[0.32em] text-cream-50/55">
-              BY SATYA VASTU STUDIO
+              BY SATVA VASTU STUDIO
             </span>
           </span>
         </a>
@@ -204,7 +217,7 @@ export function SiteHeader() {
           {navigation.slice(0, 2).map((item) => (
             <a
               key={item.label}
-              href={item.href}
+              href={sectionHref(item.href)}
               className="nav-link"
               data-active={isActive(item.href) ? "true" : undefined}
               aria-current={isActive(item.href) ? "location" : undefined}
@@ -221,7 +234,11 @@ export function SiteHeader() {
               aria-haspopup="true"
               aria-expanded={consultOpen}
               aria-controls="consultations-menu"
-              data-active={active === "consultations" ? "true" : undefined}
+              data-active={
+                active === "consultations" || pathname === "/consultations"
+                  ? "true"
+                  : undefined
+              }
               onClick={() => setConsultOpen((value) => !value)}
               onKeyDown={(event) => {
                 if (event.key !== "ArrowDown") return;
@@ -257,7 +274,7 @@ export function SiteHeader() {
                   {services.map((service) => (
                     <li key={service.slug}>
                       <a
-                        href={`#service-${service.slug}`}
+                        href={sectionHref(`#service-${service.slug}`)}
                         onClick={() => setConsultOpen(false)}
                         className="group flex items-center justify-between gap-3 px-3.5 py-2.5 transition-colors hover:bg-white/5"
                       >
@@ -281,11 +298,11 @@ export function SiteHeader() {
                   ))}
                 </ul>
                 <a
-                  href="#consultations"
+                  href="/consultations"
                   onClick={() => setConsultOpen(false)}
                   className="mt-1 flex items-center justify-between border-t border-cream-50/10 px-3.5 py-3 text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-gold-200 transition-colors hover:text-gold-100"
                 >
-                  All consultations
+                  Full profile & booking
                   <ArrowRight className="h-3.5 w-3.5" />
                 </a>
               </div>
@@ -295,7 +312,7 @@ export function SiteHeader() {
           {navigation.slice(3, 5).map((item) => (
             <a
               key={item.label}
-              href={item.href}
+              href={sectionHref(item.href)}
               className="nav-link"
               data-active={isActive(item.href) ? "true" : undefined}
               aria-current={isActive(item.href) ? "location" : undefined}
@@ -354,7 +371,7 @@ export function SiteHeader() {
           </a>
 
           <a
-            href="#consultations"
+            href="/consultations"
             className="btn btn-gold ml-2 hidden lg:inline-flex"
           >
             Book a consultation

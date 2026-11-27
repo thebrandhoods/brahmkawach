@@ -1,5 +1,6 @@
 import { ArrowRight } from "@/components/icons";
 import { Media } from "@/components/media";
+import { RecognitionGrid } from "@/components/recognition-grid";
 import { PortraitScene } from "@/components/scenes/portrait-scene";
 import { ZodiacWheel } from "@/components/zodiac-wheel";
 import { images } from "@/lib/content";
@@ -78,6 +79,11 @@ export function Meet() {
               Sessions are private and one-to-one. You leave with a clearer read
               of the situation, and something specific to do.
             </p>
+            <p className="mt-4 max-w-xl text-[0.97rem] leading-relaxed text-ink-700">
+              His work has been recognised at the Iconic Peace Award Council and
+              on the Astro Mahesh Conclave stage, with studio visits from
+              celebrity guests.
+            </p>
 
             <blockquote className="mt-8 max-w-xl border-l border-gold-500/60 pl-5">
               <p className="font-display text-[1.35rem] italic leading-snug text-forest-950">
@@ -119,10 +125,28 @@ export function Meet() {
               </div>
             </div>
 
-            <a href="#consultations" className="btn btn-gold mt-8">
+            <a href="/consultations" className="btn btn-gold mt-8">
               Book a session
               <ArrowRight className="h-3.5 w-3.5" />
             </a>
+          </div>
+        </div>
+
+        <div className="mt-16 border-t border-cream-300 pt-10">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="eyebrow text-ink-500">Recognition & events</p>
+              <h3 className="mt-2 max-w-xl font-display text-[clamp(1.8rem,3vw,2.5rem)] leading-[1.04] tracking-[-0.01em] text-forest-950">
+                The work, in the room.
+              </h3>
+            </div>
+            <p className="max-w-sm text-[0.82rem] leading-relaxed text-ink-500">
+              Awards, stages and studio visits — moments from the practice.
+            </p>
+          </div>
+
+          <div className="mt-7">
+            <RecognitionGrid />
           </div>
         </div>
       </div>

@@ -1,7 +1,8 @@
+import Image from "next/image";
 import {
+  ArrowRight,
   ArrowUpRight,
   Calendar,
-  LotusMark,
   MapPin,
   Users,
   WhatsApp,
@@ -11,6 +12,7 @@ import { SectionIntro } from "@/components/section-intro";
 import { ZodiacWheel } from "@/components/zodiac-wheel";
 import {
   formatPrice,
+  images,
   services,
   whatsappMessageHref,
 } from "@/lib/content";
@@ -40,6 +42,12 @@ export function Services() {
           eyebrow="Consultations"
           title="Six ways to work together."
           description="Every session is private, one-to-one, and grounded in what you can act on. Choose the question you are carrying right now."
+          action={
+            <a href="/consultations" className="link-dark">
+              Read the full profile
+              <ArrowRight className="h-3.5 w-3.5" />
+            </a>
+          }
         />
 
         <div className="mt-12 grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-start lg:gap-14">
@@ -56,7 +64,31 @@ export function Services() {
                   <p className="eyebrow text-gold-300/80">
                     Private guidance
                   </p>
-                  <LotusMark className="h-8 w-8 shrink-0 text-gold-300" />
+                  <Image
+                    src={images.mark}
+                    alt=""
+                    width={320}
+                    height={210}
+                    className="h-9 w-auto object-contain"
+                  />
+                </div>
+
+                <div className="mt-6 flex items-center gap-3">
+                  <Image
+                    src={images.portrait}
+                    alt=""
+                    width={56}
+                    height={56}
+                    className="h-12 w-12 shrink-0 rounded-full border border-gold-300/40 object-cover"
+                  />
+                  <div>
+                    <p className="font-display text-xl leading-none">
+                      Chandan Girdhar
+                    </p>
+                    <p className="mt-1.5 text-[0.55rem] font-semibold uppercase tracking-[0.16em] text-cream-50/45">
+                      Founder · Satya Vastu Studio
+                    </p>
+                  </div>
                 </div>
 
                 <h3 className="mt-6 font-display text-[clamp(1.9rem,2.8vw,2.5rem)] leading-[1.03] tracking-[-0.01em]">
@@ -97,6 +129,14 @@ export function Services() {
                     New Delhi, India
                   </li>
                 </ul>
+
+                <a
+                  href="/consultations"
+                  className="mt-6 inline-flex min-h-11 items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-[0.15em] text-gold-200 transition-colors hover:text-gold-100"
+                >
+                  Full profile & booking
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </a>
               </div>
             </div>
           </aside>
@@ -109,80 +149,116 @@ export function Services() {
               </p>
             </div>
 
-            <ul>
+            <ul className="mt-4 grid gap-4 sm:grid-cols-2">
               {services.map((service) => {
                 const Icon = serviceIcons[service.icon];
                 const savings = service.compareAt
                   ? service.compareAt - service.price
                   : 0;
+                const featured = Boolean(service.featured);
 
                 return (
-                  <li
-                    key={service.slug}
-                    id={`service-${service.slug}`}
-                    className="group relative border-b border-cream-300"
-                  >
-                    <span
-                      aria-hidden
-                      className="absolute inset-x-0 top-0 z-10 h-px origin-left scale-x-0 bg-gold-300 transition-transform duration-500 ease-out group-hover:scale-x-100"
-                    />
-
+                  <li key={service.slug} id={`service-${service.slug}`}>
                     <a
                       href={bookingHref(service.title)}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Book ${service.title} on WhatsApp`}
-                      className="relative flex flex-col gap-4 px-2 py-6 transition-colors duration-300 group-hover:bg-forest-950 sm:flex-row sm:items-center sm:gap-6 sm:px-4 sm:py-7"
+                      className={`group relative flex h-full flex-col border p-6 transition-all duration-300 hover:-translate-y-1 ${
+                        featured
+                          ? "border-forest-800 bg-forest-950 text-cream-50 shadow-[0_24px_60px_-40px_rgba(6,23,14,0.9)]"
+                          : "border-cream-300 bg-cream-50 text-forest-950 hover:border-forest-950/30 hover:bg-cream-100 hover:shadow-card"
+                      }`}
                     >
-                      <div className="flex min-w-0 items-start gap-4 sm:flex-1">
+                      <span
+                        aria-hidden
+                        className={`absolute inset-x-0 top-0 h-px origin-left scale-x-0 transition-transform duration-500 ease-out group-hover:scale-x-100 ${
+                          featured ? "bg-gold-300" : "bg-gold-500"
+                        }`}
+                      />
+
+                      <div className="flex items-start justify-between gap-4">
                         <span
                           aria-hidden
-                          className="mt-0.5 grid h-11 w-11 shrink-0 place-items-center border border-cream-300 text-gold-600 transition-colors duration-300 group-hover:border-gold-300/35 group-hover:text-gold-300 sm:mt-0"
+                          className={`grid h-11 w-11 shrink-0 place-items-center border transition-colors duration-300 ${
+                            featured
+                              ? "border-gold-300/35 text-gold-300"
+                              : "border-cream-300 text-gold-600 group-hover:border-gold-500/60 group-hover:bg-gold-300/20"
+                          }`}
                         >
                           <Icon className="h-5 w-5" />
                         </span>
 
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                            <h3 className="font-display text-[clamp(1.45rem,2.4vw,1.85rem)] leading-tight text-forest-950 transition-colors duration-300 group-hover:text-cream-50">
-                              {service.title}
-                            </h3>
-                            {service.tag ? (
-                              <span className="border border-gold-600/35 px-2 py-0.5 text-[0.5rem] font-semibold uppercase tracking-[0.14em] text-gold-600 transition-colors duration-300 group-hover:border-gold-300/40 group-hover:text-gold-300">
-                                {service.tag}
-                              </span>
-                            ) : null}
-                          </div>
-                          <p className="mt-2 max-w-lg text-[0.84rem] leading-relaxed text-ink-500 transition-colors duration-300 group-hover:text-cream-50/65">
-                            {service.description}
-                          </p>
-                        </div>
+                        {service.tag ? (
+                          <span
+                            className={`border px-2 py-1 text-[0.48rem] font-semibold uppercase tracking-[0.14em] ${
+                              featured
+                                ? "border-gold-300/35 text-gold-300"
+                                : "border-gold-600/35 text-gold-600"
+                            }`}
+                          >
+                            {service.tag}
+                          </span>
+                        ) : null}
                       </div>
 
-                      <div className="flex w-full items-end justify-between gap-4 pl-[3.75rem] sm:w-auto sm:shrink-0 sm:flex-col sm:items-end sm:gap-2 sm:pl-0 sm:text-right">
-                        <div>
-                          <p className="flex items-baseline gap-2 text-forest-950 transition-colors duration-300 group-hover:text-cream-50 sm:justify-end">
-                            <span className="font-display text-[1.55rem] leading-none tabular-nums">
-                              {formatPrice(service.price)}
-                            </span>
-                            {service.compareAt ? (
-                              <span className="text-[0.68rem] text-ink-500/80 line-through transition-colors duration-300 group-hover:text-cream-50/45">
-                                {formatPrice(service.compareAt)}
-                              </span>
-                            ) : null}
-                          </p>
-                          {savings > 0 ? (
-                            <p className="mt-1 text-[0.5rem] font-semibold uppercase tracking-[0.16em] text-gold-600 transition-colors duration-300 group-hover:text-gold-300 sm:text-right">
-                              Save {formatPrice(savings)}
-                            </p>
-                          ) : null}
-                        </div>
+                      <h3 className="mt-5 font-display text-[clamp(1.5rem,2.4vw,1.9rem)] leading-[1.02]">
+                        {service.title}
+                      </h3>
+                      <p
+                        className={`mt-2.5 text-[0.82rem] leading-relaxed ${
+                          featured ? "text-cream-50/65" : "text-ink-500"
+                        }`}
+                      >
+                        {service.description}
+                      </p>
 
-                        <span className="inline-flex min-h-9 items-center gap-1.5 text-[0.56rem] font-semibold uppercase tracking-[0.16em] text-forest-950/65 transition-colors duration-300 group-hover:text-gold-300">
-                          <WhatsApp className="h-3.5 w-3.5" />
-                          Book
-                          <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                        </span>
+                      <div
+                        className={`mt-auto border-t pt-4 ${
+                          featured ? "border-cream-50/12" : "border-cream-300"
+                        }`}
+                      >
+                        <div className="flex items-end justify-between gap-4">
+                          <div>
+                            <p className="flex items-baseline gap-2">
+                              <span className="font-display text-[1.6rem] leading-none tabular-nums">
+                                {formatPrice(service.price)}
+                              </span>
+                              {service.compareAt ? (
+                                <span
+                                  className={`text-[0.66rem] line-through ${
+                                    featured
+                                      ? "text-cream-50/40"
+                                      : "text-ink-500/70"
+                                  }`}
+                                >
+                                  {formatPrice(service.compareAt)}
+                                </span>
+                              ) : null}
+                            </p>
+                            {savings > 0 ? (
+                              <p
+                                className={`mt-1 text-[0.48rem] font-semibold uppercase tracking-[0.15em] ${
+                                  featured ? "text-gold-300/85" : "text-gold-600"
+                                }`}
+                              >
+                                Save {formatPrice(savings)}
+                              </p>
+                            ) : null}
+                          </div>
+
+                          <span
+                            className={`inline-flex min-h-9 items-center gap-1.5 text-[0.54rem] font-semibold uppercase tracking-[0.15em] ${
+                              featured
+                                ? "text-gold-200"
+                                : "text-forest-950/70 group-hover:text-forest-950"
+                            }`}
+                          >
+                            <WhatsApp className="h-3.5 w-3.5" />
+                            Book
+                            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                          </span>
+                        </div>
                       </div>
                     </a>
                   </li>

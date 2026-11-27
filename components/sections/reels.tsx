@@ -16,7 +16,7 @@ function ReelVideo({
 }) {
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || !reel.video) return;
 
     video.muted = true;
 
@@ -43,7 +43,9 @@ function ReelVideo({
 
     observer.observe(video);
     return () => observer.disconnect();
-  }, [reduce, videoRef]);
+  }, [reduce, reel.video, videoRef]);
+
+  if (!reel.video) return null;
 
   return (
     <video
@@ -138,8 +140,8 @@ export function ReelsRail() {
               Notes from the studio.
             </h2>
             <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-cream-50/65">
-              Short videos on crystals, charts and the small adjustments that
-              change a room.
+              Short films on bracelets, Vastu and the work behind them. They
+              play on their own, on a quiet loop.
             </p>
           </div>
 
@@ -155,7 +157,7 @@ export function ReelsRail() {
             </a>
             <p className="hidden items-center gap-2.5 text-[0.56rem] font-semibold uppercase tracking-[0.2em] text-cream-50/35 sm:flex">
               <span aria-hidden className="h-1 w-1 rotate-45 bg-gold-300/60" />
-              Tap a reel to open Instagram
+              Autoplay · muted · loops
             </p>
           </div>
         </div>
@@ -172,7 +174,7 @@ export function ReelsRail() {
         />
 
         <div className="reels-track">
-          {[0, 1, 2].map((copy) => (
+          {[0, 1].map((copy) => (
             <ul
               key={copy}
               aria-hidden={copy > 0 || undefined}
@@ -181,7 +183,7 @@ export function ReelsRail() {
             >
               {reels.map((reel) => (
                 <ReelCard
-                  key={`${copy}-${reel.video}`}
+                  key={`${copy}-${reel.id}`}
                   reel={reel}
                   duplicate={copy > 0}
                 />

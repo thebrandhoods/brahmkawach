@@ -1,47 +1,104 @@
-"use client";
-
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useState } from "react";
-import { ArrowRight } from "@/components/icons";
-import { CrystalStone } from "@/components/crystal-stone";
+import { ArrowRight, ArrowUpRight, WhatsApp } from "@/components/icons";
+import { Media } from "@/components/media";
 import { SectionIntro } from "@/components/section-intro";
 import {
-  crystals,
+  bracelets,
+  contact,
   ritual,
   whatsappMessageHref,
-  type Crystal,
+  type Bracelet,
 } from "@/lib/content";
 
-const glows: Record<Crystal["tone"], string> = {
-  amethyst: "rgba(162,116,207,0.34)",
-  rose: "rgba(235,169,189,0.3)",
-  tiger: "rgba(201,143,61,0.3)",
-  citrine: "rgba(242,198,95,0.3)",
-  labradorite: "rgba(127,168,190,0.32)",
-};
+function BraceletFallback({ name }: { name: string }) {
+  return (
+    <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_50%_38%,#1b4b33_0%,#0a2317_58%,#06170e_100%)]">
+      <div aria-hidden className="stage-grid-fine absolute inset-0 opacity-40" />
+      <div className="relative px-6 text-center">
+        <span
+          aria-hidden
+          className="mx-auto block h-1.5 w-1.5 rotate-45 border border-gold-300/70"
+        />
+        <p className="mt-4 font-display text-2xl leading-tight text-cream-50">
+          {name}
+        </p>
+        <p className="mt-2 text-[0.55rem] font-semibold uppercase tracking-[0.2em] text-gold-300/70">
+          BrahmKawach
+        </p>
+      </div>
+    </div>
+  );
+}
 
-const accents: Record<Crystal["tone"], string> = {
-  amethyst: "#a274cf",
-  rose: "#eba9bd",
-  tiger: "#c98f3d",
-  citrine: "#f2c65f",
-  labradorite: "#7fa8be",
-};
+function BraceletCard({ bracelet }: { bracelet: Bracelet }) {
+  return (
+    <article className="group relative flex h-full flex-col border border-cream-300 bg-cream-50 transition-colors duration-300 hover:border-forest-950/35">
+      <a
+        href={whatsappMessageHref(
+          `Hi Chandan, I would like to ask about the ${bracelet.name} bracelet — availability, sizing and gifting.`,
+        )}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex h-full flex-col focus-visible:outline-offset-4"
+      >
+        <div className="relative aspect-[4/5] overflow-hidden bg-forest-900">
+          <Media
+            src={bracelet.image}
+            alt={bracelet.imageAlt}
+            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+            tone="emerald"
+            fallback={<BraceletFallback name={bracelet.name} />}
+            className="h-full"
+            imageClassName="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+          />
 
-const sparkles = [
-  [22, 28],
-  [78, 22],
-  [86, 62],
-  [14, 70],
-  [52, 12],
-  [64, 78],
-] as const;
+          {bracelet.tag ? (
+            <span className="absolute left-3 top-3 border border-cream-50/25 bg-forest-950/55 px-2 py-1 text-[0.5rem] font-semibold uppercase tracking-[0.14em] text-cream-50/90 backdrop-blur-sm">
+              {bracelet.tag}
+            </span>
+          ) : null}
+
+          <span
+            aria-hidden
+            className="absolute inset-x-3 bottom-3 flex translate-y-2 items-center justify-between border border-cream-50/20 bg-forest-950/55 px-3 py-2 text-[0.55rem] font-semibold uppercase tracking-[0.14em] text-cream-50 opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100"
+          >
+            Ask on WhatsApp
+            <ArrowUpRight className="h-3.5 w-3.5 text-gold-300" />
+          </span>
+        </div>
+
+        <div className="flex flex-1 flex-col p-5">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <h3 className="font-display text-[1.45rem] leading-none text-forest-950">
+                {bracelet.name}
+              </h3>
+              <p className="mt-2 text-[0.55rem] font-semibold uppercase tracking-[0.15em] text-gold-600">
+                {bracelet.property}
+              </p>
+            </div>
+            <span
+              aria-hidden
+              className="mt-1 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-cream-300 text-forest-950 transition-colors duration-300 group-hover:border-gold-500 group-hover:bg-gold-300"
+            >
+              <ArrowUpRight className="h-3 w-3" />
+            </span>
+          </div>
+
+          <p className="mt-3 line-clamp-2 text-[0.8rem] leading-relaxed text-ink-500">
+            {bracelet.description}
+          </p>
+
+          <span className="mt-auto flex items-center gap-2 border-t border-cream-300 pt-4 text-[0.56rem] font-semibold uppercase tracking-[0.15em] text-forest-950/70 transition-colors group-hover:text-forest-950">
+            <WhatsApp className="h-3.5 w-3.5 text-gold-600" />
+            Ask about this bracelet
+          </span>
+        </div>
+      </a>
+    </article>
+  );
+}
 
 export function Collection() {
-  const [selectedSlug, setSelectedSlug] = useState(crystals[0].slug);
-  const selected = crystals.find((crystal) => crystal.slug === selectedSlug)!;
-  const reduce = useReducedMotion();
-
   return (
     <section
       id="shop"
@@ -49,249 +106,52 @@ export function Collection() {
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_8%_18%,rgba(63,143,108,0.07),transparent_32%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_8%_18%,rgba(63,143,108,0.07),transparent_32%),radial-gradient(circle_at_92%_82%,rgba(201,169,112,0.1),transparent_34%)]"
       />
 
       <div className="container-page relative">
         <SectionIntro
-          eyebrow="The collection"
-          title="A stone for the state you want to live in."
-          description="Five bracelets, each chosen for a different intention. Start with what you need more of, not what looks good in a photograph."
+          eyebrow="The bracelets"
+          title="Wear the intention you want to live by."
+          description="Eight hand-selected crystal bracelets, each chosen for a different intention. Start with what you need more of, not what photographs best."
+          action={
+            <a
+              href={contact.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-dark"
+            >
+              Ask the studio
+              <ArrowRight className="h-3.5 w-3.5" />
+            </a>
+          }
         />
 
-        <div className="mt-12 grid items-stretch gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          <div className="relative flex min-h-[32rem] flex-col justify-between overflow-hidden border border-forest-800 bg-forest-950 p-6 text-cream-50 sm:min-h-[36rem] sm:p-8">
-            <AnimatePresence initial={false} mode="sync">
-              <motion.div
-                key={selected.slug}
-                aria-hidden
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute inset-0"
-                style={{
-                  background: `radial-gradient(58% 52% at 50% 38%, ${glows[selected.tone]}, transparent 72%)`,
-                }}
-              />
-            </AnimatePresence>
-            <div aria-hidden className="stage-grid-fine absolute inset-0 opacity-30" />
-            <div
-              aria-hidden
-              className="noise pointer-events-none absolute inset-0 opacity-[0.055] mix-blend-overlay"
-            />
-            <div aria-hidden className="absolute inset-6 border border-cream-50/10" />
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          {bracelets.map((bracelet) => (
+            <BraceletCard key={bracelet.slug} bracelet={bracelet} />
+          ))}
+        </div>
 
-            <motion.div
-              key={`rings-${selected.slug}`}
-              aria-hidden
-              initial={reduce ? false : { opacity: 0.4, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-none absolute left-1/2 top-[43%] h-80 w-80 -translate-x-1/2 -translate-y-1/2 sm:h-96 sm:w-96"
-            >
-              <div className="absolute inset-0 rounded-full border border-gold-300/15" />
-              <div className="animate-spin-slow absolute inset-[10%] rounded-full border border-dashed border-cream-50/15" />
-              <div className="absolute inset-[24%] rounded-full border border-cream-50/10" />
-              <span className="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-gold-300/70" />
-            </motion.div>
-
-            {sparkles.map(([left, top], index) => (
-              <motion.span
-                key={index}
-                aria-hidden
-                className="absolute h-1 w-1 rotate-45 bg-gold-300/60"
-                style={{ left: `${left}%`, top: `${top}%` }}
-                animate={
-                  reduce
-                    ? undefined
-                    : { opacity: [0.2, 0.9, 0.2], scale: [0.8, 1.25, 0.8] }
-                }
-                transition={{
-                  duration: 4.5 + index,
-                  repeat: Infinity,
-                  delay: index * 0.35,
-                  ease: "easeInOut",
-                }}
-              />
-            ))}
-
-            <div className="relative flex items-center justify-between gap-4">
-              <p className="eyebrow text-gold-300/85">Natural crystal</p>
-              <p className="text-[0.56rem] font-semibold uppercase tracking-[0.2em] text-cream-50/40">
-                Chosen by hand
-              </p>
-            </div>
-
-            <div className="relative grid place-items-center py-8">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={selected.slug}
-                  initial={reduce ? false : { opacity: 0, scale: 0.88, rotate: -5, y: 12 }}
-                  animate={{ opacity: 1, scale: 1, rotate: 0, y: 0 }}
-                  exit={
-                    reduce
-                      ? undefined
-                      : { opacity: 0, scale: 0.94, rotate: 4, y: -8 }
-                  }
-                  transition={{ type: "spring", stiffness: 120, damping: 18, mass: 0.8 }}
-                  className="relative"
-                >
-                  <div
-                    aria-hidden
-                    className="absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
-                    style={{ background: glows[selected.tone] }}
-                  />
-                  <motion.div
-                    animate={reduce ? undefined : { y: [0, -10, 0] }}
-                    transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-                  >
-                    <CrystalStone
-                      tone={selected.tone}
-                      className="relative h-44 w-44 drop-shadow-[0_28px_38px_rgba(0,0,0,0.45)] sm:h-56 sm:w-56"
-                    />
-                  </motion.div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            <div aria-live="polite" aria-atomic="true" className="relative max-w-md">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={selected.slug}
-                  initial={reduce ? false : { opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduce ? undefined : { opacity: 0, y: -8 }}
-                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <p className="font-display text-[2rem] leading-none">
-                    {selected.name}
-                  </p>
-                  <p
-                    className="mt-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.16em]"
-                    style={{ color: accents[selected.tone] }}
-                  >
-                    {selected.property}
-                  </p>
-                  <p className="mt-3 text-[0.86rem] leading-relaxed text-cream-50/65">
-                    {selected.description}
-                  </p>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            <motion.span
-              aria-hidden
-              key={`line-${selected.slug}`}
-              initial={reduce ? false : { scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-x-6 bottom-0 h-px origin-left sm:inset-x-8"
-              style={{
-                background: `linear-gradient(to right, ${accents[selected.tone]}, transparent)`,
-              }}
-            />
+        <div className="mt-12 flex flex-col gap-5 border border-forest-950/15 bg-cream-50 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div className="max-w-xl">
+            <p className="eyebrow text-gold-600">Not sure which stone?</p>
+            <p className="mt-2 font-display text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.08] text-forest-950">
+              Tell Chandan what you are carrying. He will point you to the
+              bracelet that fits.
+            </p>
           </div>
-
-          <div className="flex flex-col justify-center">
-            <div className="flex items-end justify-between gap-4">
-              <h3 className="text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-ink-500">
-                Choose an intention
-              </h3>
-              <p className="text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-gold-600/75">
-                Five stones
-              </p>
-            </div>
-
-            <div
-              role="radiogroup"
-              aria-label="Choose a crystal"
-              className="mt-4 border-t border-cream-300"
-            >
-              {crystals.map((crystal) => {
-                const checked = crystal.slug === selectedSlug;
-
-                return (
-                  <label
-                    key={crystal.slug}
-                    className={`group flex min-h-[4.25rem] cursor-pointer items-center gap-4 border-b border-cream-300 px-2 py-3 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-forest-950 ${
-                      checked ? "bg-cream-50" : "hover:bg-cream-50/60"
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="crystal"
-                      value={crystal.slug}
-                      checked={checked}
-                      onChange={() => setSelectedSlug(crystal.slug)}
-                      className="sr-only"
-                    />
-                    <span
-                      aria-hidden
-                      className={`grid h-10 w-10 shrink-0 place-items-center border transition-colors ${
-                        checked
-                          ? "border-gold-500 bg-cream-50"
-                          : "border-cream-300 bg-cream-50/60 group-hover:border-gold-500/50"
-                      }`}
-                    >
-                      <CrystalStone
-                        tone={crystal.tone}
-                        className={`h-8 w-8 transition-opacity ${
-                          checked ? "opacity-100" : "opacity-60"
-                        }`}
-                      />
-                    </span>
-                    <span className="min-w-0">
-                      <span
-                        className={`block font-display text-xl leading-none transition-colors ${
-                          checked
-                            ? "text-forest-950"
-                            : "text-ink-700 group-hover:text-forest-950"
-                        }`}
-                      >
-                        {crystal.name}
-                      </span>
-                      <span className="mt-1 block text-[0.58rem] font-semibold uppercase tracking-[0.13em] text-ink-500">
-                        {crystal.property}
-                      </span>
-                    </span>
-                    <span
-                      aria-hidden
-                      className={`ml-auto grid h-4 w-4 shrink-0 place-items-center rounded-full border transition-colors ${
-                        checked
-                          ? "border-gold-600"
-                          : "border-ink-500/45 group-hover:border-forest-950"
-                      }`}
-                    >
-                      <span
-                        className={`h-1.5 w-1.5 rounded-full transition-colors ${
-                          checked ? "bg-gold-600" : "bg-transparent"
-                        }`}
-                      />
-                    </span>
-                  </label>
-                );
-              })}
-            </div>
-
-            <div className="mt-7">
-              <a
-                href={whatsappMessageHref(
-                  `Hi Chandan, I would like to ask about the ${selected.name} bracelet — availability, sizing and gifting.`,
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-outline-dark w-full sm:w-auto"
-              >
-                Ask about {selected.name}
-                <ArrowRight className="h-3.5 w-3.5" />
-              </a>
-              <p className="mt-4 max-w-sm text-[0.78rem] leading-relaxed text-ink-500">
-                Message the studio on WhatsApp for availability, sizing and
-                gifting. Each bracelet is packed by hand.
-              </p>
-            </div>
-          </div>
+          <a
+            href={whatsappMessageHref(
+              "Hi Chandan, I would like help choosing the right bracelet.",
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-outline-dark shrink-0"
+          >
+            <WhatsApp className="h-4 w-4" />
+            Ask on WhatsApp
+          </a>
         </div>
 
         <div className="mt-16 border-t border-cream-300 pt-8">
@@ -299,7 +159,7 @@ export function Collection() {
             <div>
               <p className="eyebrow text-gold-600">The ritual</p>
               <h3 className="mt-2 font-display text-[clamp(1.7rem,3vw,2.4rem)] leading-[1.05] text-forest-950">
-                How a stone becomes a practice.
+                How a bracelet becomes a practice.
               </h3>
             </div>
             <p className="max-w-sm text-[0.82rem] leading-relaxed text-ink-500">

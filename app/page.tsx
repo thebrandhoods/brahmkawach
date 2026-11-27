@@ -9,6 +9,7 @@ import { ReelsRail } from "@/components/sections/reels";
 import { Promises } from "@/components/sections/promises";
 import { ClosingCta } from "@/components/sections/closing-cta";
 import { contact, instagramUrl, services } from "@/lib/content";
+import { getCurrentYear } from "@/lib/site";
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -48,7 +49,9 @@ const structuredData = {
   },
 };
 
-export default function Home() {
+export default async function Home() {
+  const year = await getCurrentYear();
+
   return (
     <>
       <SiteHeader />
@@ -62,7 +65,7 @@ export default function Home() {
         <Promises />
         <ClosingCta />
       </main>
-      <SiteFooter />
+      <SiteFooter year={year} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

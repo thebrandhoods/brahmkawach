@@ -2,6 +2,7 @@
 
 import { Command } from "cmdk";
 import { useLenis } from "lenis/react";
+import { usePathname, useRouter } from "next/navigation";
 import {
   useEffect,
   useMemo,
@@ -11,8 +12,8 @@ import {
 } from "react";
 import { ArrowRight, Close, Search } from "@/components/icons";
 import {
+  bracelets,
   contact,
-  crystals,
   facebookUrl,
   formatPrice,
   instagramUrl,
@@ -23,7 +24,7 @@ import {
 } from "@/lib/content";
 import { useDialog, useScrollLock } from "@/lib/use-dialog";
 
-type GroupId = "sections" | "consultations" | "crystals" | "reels" | "studio";
+type GroupId = "sections" | "consultations" | "bracelets" | "reels" | "studio";
 
 type SearchEntry = {
   title: string;
@@ -37,7 +38,7 @@ type SearchEntry = {
 const groupLabels: Record<GroupId, string> = {
   sections: "Sections",
   consultations: "Consultations",
-  crystals: "Crystals",
+  bracelets: "Bracelets",
   reels: "Reels",
   studio: "Studio",
 };
@@ -45,7 +46,7 @@ const groupLabels: Record<GroupId, string> = {
 const groupOrder: GroupId[] = [
   "sections",
   "consultations",
-  "crystals",
+  "bracelets",
   "reels",
   "studio",
 ];
@@ -53,12 +54,20 @@ const groupOrder: GroupId[] = [
 const defaultCaps: Record<GroupId, number> = {
   sections: 6,
   consultations: 3,
-  crystals: 3,
+  bracelets: 3,
   reels: 2,
   studio: 0,
 };
 
 const entries: SearchEntry[] = [
+  {
+    title: "Chandan Girdhar — profile & booking",
+    meta: "Consultation · ₹11,000 / 15 min",
+    href: "/consultations",
+    keywords:
+      "chandan girdhar astrologer numerologist vastu consultant spiritual guide book consultation profile",
+    group: "sections",
+  },
   ...navigation.map((item) => ({
     title: item.label,
     meta: "Section",
@@ -73,12 +82,12 @@ const entries: SearchEntry[] = [
     keywords: service.description,
     group: "consultations" as const,
   })),
-  ...crystals.map((crystal) => ({
-    title: crystal.name,
-    meta: `Crystal · ${crystal.property}`,
+  ...bracelets.map((bracelet) => ({
+    title: bracelet.name,
+    meta: `Bracelet · ${bracelet.property}`,
     href: "#shop",
-    keywords: crystal.description,
-    group: "crystals" as const,
+    keywords: bracelet.description,
+    group: "bracelets" as const,
   })),
   ...reels.map((reel) => ({
     title: reel.title,
@@ -148,6 +157,8 @@ export function SiteSearch({
   const inputRef = useRef<HTMLInputElement>(null);
   const pendingRef = useRef<string | null>(null);
   const lenis = useLenis();
+  const pathname = usePathname();
+  const router = useRouter();
   const [query, setQuery] = useState("");
   useScrollLock(open);
 
@@ -219,6 +230,12 @@ export function SiteSearch({
     setQuery("");
 
     if (entry.href.startsWith("#")) {
+      if (pathname !== "/") {
+        onClose();
+        router.push(`/${entry.href}`);
+        return;
+      }
+
       pendingRef.current = entry.href;
       onClose();
       return;
@@ -231,7 +248,7 @@ export function SiteSearch({
       return;
     }
 
-    window.location.assign(entry.href);
+    router.push(entry.href);
   };
 
   return (
@@ -287,7 +304,7 @@ export function SiteSearch({
               : "Start here"}
           </p>
           <p className="hidden text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-gold-600/75 sm:block">
-            Sections · sessions · stones
+            Sections · sessions · bracelets
           </p>
         </div>
 
