@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ArrowRight,
@@ -48,8 +49,8 @@ export function MobileMenu({
 
       <div className="relative flex min-h-full flex-col">
         <div className="container-page flex h-[72px] shrink-0 items-center justify-between border-b border-cream-50/10">
-          <a
-            href={isHome ? "#home" : "/"}
+          <Link
+            href="/"
             onClick={onClose}
             className="flex items-center gap-3"
             aria-label="BrahmKawach — home"
@@ -69,7 +70,7 @@ export function MobileMenu({
                 BY SATVA VASTU STUDIO
               </span>
             </span>
-          </a>
+          </Link>
 
           <button
             type="button"

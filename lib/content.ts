@@ -78,8 +78,14 @@ export const contact = {
 export const whatsappMessageHref = (message: string) =>
   `${contact.whatsappHref}?text=${encodeURIComponent(message)}`;
 
+// Payments: the single 15-minute sitting page, and the store page for the six sessions.
+export const payments = {
+  consultation: "https://pages.razorpay.com/Satvavastustudio",
+  store: "https://pages.razorpay.com/stores/st_U4lpUoyTWVRXTH",
+} as const;
+
 export const navigation = [
-  { label: "Home", href: "#home" },
+  { label: "Home", href: "/" },
   { label: "Bracelets", href: "#shop" },
   { label: "Consultations", href: "/consultations" },
   { label: "Reels", href: "#reels" },

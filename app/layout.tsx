@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { ScrollProgress } from "@/components/scroll-progress";
+import { images } from "@/lib/content";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
 import "./globals.css";
@@ -48,12 +49,26 @@ export const metadata: Metadata = {
     description:
       "Hand-selected crystal bracelets and private Vedic consultations with Chandan Girdhar across Delhi, Uttarakhand, Chandigarh, Noida and Ludhiana.",
     locale: "en_IN",
+    images: [
+      {
+        url: images.logo,
+        width: 1881,
+        height: 836,
+        alt: "Satva Vastu Studio",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "BrahmKawach — Wear the Power of Natural Crystals",
     description:
       "Hand-selected crystal bracelets and private Vedic consultations with Chandan Girdhar across Delhi, Uttarakhand, Chandigarh, Noida and Ludhiana.",
+    images: [images.logo],
+  },
+  icons: {
+    icon: images.logo,
+    shortcut: images.logo,
+    apple: images.logo,
   },
   robots: { index: true, follow: true },
 };

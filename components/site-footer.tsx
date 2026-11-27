@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ArrowRight,
@@ -28,7 +29,7 @@ const socials = [
 ] as const;
 
 const explore = [
-  { label: "Home", href: "#home" },
+  { label: "Home", href: "/" },
   { label: "Bracelets", href: "#shop" },
   { label: "Consultations", href: "/consultations" },
   { label: "Reels", href: "#reels" },
@@ -54,10 +55,7 @@ export function SiteFooter({ year }: { year: number }) {
       <div className="container-page relative py-14 sm:py-16">
         <div className="grid gap-10 lg:grid-cols-[1.35fr_0.7fr_0.85fr_1fr] lg:gap-10">
           <div>
-            <a
-              href={isHome ? "#home" : "/"}
-              className="group flex items-center gap-3"
-            >
+            <Link href="/" className="group flex items-center gap-3">
               <Image
                 src={images.mark}
                 alt=""
@@ -73,7 +71,7 @@ export function SiteFooter({ year }: { year: number }) {
                   BY SATVA VASTU STUDIO
                 </span>
               </span>
-            </a>
+            </Link>
 
             <p className="mt-5 max-w-xs text-[0.85rem] leading-relaxed text-cream-50/60">
               Natural crystal bracelets and private Vedic guidance from Satva
@@ -202,13 +200,13 @@ export function SiteFooter({ year }: { year: number }) {
           </p>
           <div className="flex items-center gap-5">
             <span>{contact.location}</span>
-            <a
-              href={isHome ? "#home" : "/"}
+            <Link
+              href="/"
               className="inline-flex min-h-8 items-center gap-1.5 transition-colors hover:text-cream-50"
             >
               Back to top
               <ArrowUp className="h-3.5 w-3.5" />
-            </a>
+            </Link>
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -57,6 +58,8 @@ export function SiteHeader() {
         const rect = section.getBoundingClientRect();
         if (rect.top <= line && rect.bottom > line) current = id;
       }
+
+      if (window.scrollY < 8) current = "home";
 
       setActive(current);
     };
@@ -139,7 +142,8 @@ export function SiteHeader() {
     setMenuOpen(true);
   };
 
-  const isActive = (href: string) => active === href.slice(1);
+  const isActive = (href: string) =>
+    active === (href === "/" ? "home" : href.slice(1));
 
   return (
     <header
@@ -150,10 +154,7 @@ export function SiteHeader() {
       }`}
     >
       <div className="container-page flex h-[72px] items-center gap-4 lg:gap-8">
-        <a
-          href={isHome ? "#home" : "/"}
-          className="group flex shrink-0 items-center gap-3"
-        >
+        <Link href="/" className="group flex shrink-0 items-center gap-3">
           <Image
             src={images.mark}
             alt=""
@@ -170,7 +171,7 @@ export function SiteHeader() {
               BY SATVA VASTU STUDIO
             </span>
           </span>
-        </a>
+        </Link>
 
         <nav
           aria-label="Primary"

@@ -15,7 +15,6 @@ import {
   Sparkle,
   Sun,
   Users,
-  WhatsApp,
 } from "@/components/icons";
 import { Media } from "@/components/media";
 import { RecognitionGrid } from "@/components/recognition-grid";
@@ -56,10 +55,10 @@ export const metadata: Metadata = {
     locale: "en_IN",
     images: [
       {
-        url: images.portrait,
-        width: 960,
-        height: 1280,
-        alt: "Chandan Girdhar, astrologer, numerologist and Vastu consultant",
+        url: images.logo,
+        width: 1881,
+        height: 836,
+        alt: "Satva Vastu Studio",
       },
     ],
   },
@@ -68,7 +67,7 @@ export const metadata: Metadata = {
     title: "Chandan Girdhar — Private Astrology, Numerology & Vastu Consultations",
     description:
       "Personalized guidance for life, relationships, career, business, numbers, energy and spiritual concerns.",
-    images: [images.portrait],
+    images: [images.logo],
   },
 };
 
@@ -228,7 +227,7 @@ export default async function ConsultationsPage() {
                     rel="noopener noreferrer"
                     className="btn btn-gold min-h-12 px-6 text-[0.76rem]"
                   >
-                    <WhatsApp className="h-4 w-4" />
+                    <ShieldCheck className="h-4 w-4" />
                     Book it — {formatPrice(consultingProfile.price)}
                   </a>
                   <a
@@ -312,7 +311,7 @@ export default async function ConsultationsPage() {
                       rel="noopener noreferrer"
                       className="mt-4 flex min-h-10 items-center justify-between gap-3 border-t border-cream-50/10 pt-3 text-[0.58rem] font-semibold uppercase tracking-[0.15em] text-gold-200 transition-colors hover:text-gold-100"
                     >
-                      Book it on WhatsApp
+                      Book your sitting
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
                   </div>
@@ -343,6 +342,8 @@ export default async function ConsultationsPage() {
             </dl>
           </div>
         </section>
+
+        <Services />
 
         <section className="relative overflow-hidden bg-cream-100 py-16 sm:py-20 lg:py-24">
           <div
@@ -703,7 +704,7 @@ export default async function ConsultationsPage() {
                       rel="noopener noreferrer"
                       className="btn btn-gold mt-6 w-full"
                     >
-                      <WhatsApp className="h-4 w-4" />
+                      <ShieldCheck className="h-4 w-4" />
                       Book it
                     </a>
 
@@ -860,8 +861,6 @@ export default async function ConsultationsPage() {
           </div>
         </section>
 
-        <Services />
-
         <section
           aria-labelledby="book-heading"
           className="relative isolate overflow-hidden border-t border-gold-500/20 bg-forest-950 py-16 text-cream-50 sm:py-20"
@@ -898,7 +897,7 @@ export default async function ConsultationsPage() {
                 rel="noopener noreferrer"
                 className="btn btn-gold min-h-12 px-6 text-[0.76rem]"
               >
-                <WhatsApp className="h-4 w-4" />
+                <ShieldCheck className="h-4 w-4" />
                 Book it — {formatPrice(consultingProfile.price)}
               </a>
               <Link href="/#shop" className="btn btn-outline-light min-h-12">

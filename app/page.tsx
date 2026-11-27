@@ -53,6 +53,7 @@ export default async function Home() {
 
   return (
     <>
+      <div id="top" />
       <BookingBar />
       <SiteHeader />
       <main id="main" className="flex-1">

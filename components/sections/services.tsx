@@ -13,14 +13,10 @@ import { ZodiacWheel } from "@/components/zodiac-wheel";
 import {
   formatPrice,
   images,
+  payments,
   services,
   whatsappMessageHref,
 } from "@/lib/content";
-
-const bookingHref = (title: string) =>
-  whatsappMessageHref(
-    `Hi Chandan, I would like to book the ${title} session. Could you share the next available time?`,
-  );
 
 const studioHref = whatsappMessageHref(
   "Hi Chandan, I would like some help choosing the right consultation.",
@@ -160,10 +156,10 @@ export function Services() {
                 return (
                   <li key={service.slug} id={`service-${service.slug}`}>
                     <a
-                      href={bookingHref(service.title)}
+                      href={payments.store}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Book ${service.title} on WhatsApp`}
+                      aria-label={`Book ${service.title} on Razorpay`}
                       className={`group relative flex h-full flex-col border p-6 transition-all duration-300 hover:-translate-y-1 ${
                         featured
                           ? "border-forest-800 bg-forest-950 text-cream-50 shadow-[0_24px_60px_-40px_rgba(6,23,14,0.9)]"
@@ -254,7 +250,6 @@ export function Services() {
                                 : "text-forest-950/70 group-hover:text-forest-950"
                             }`}
                           >
-                            <WhatsApp className="h-3.5 w-3.5" />
                             Book
                             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                           </span>
@@ -267,7 +262,10 @@ export function Services() {
             </ul>
 
             <p className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.8rem] leading-relaxed text-ink-500">
-              <span>All sessions are confirmed directly on WhatsApp.</span>
+              <span>
+                Sessions are confirmed after payment — secure checkout on
+                Razorpay.
+              </span>
               <a
                 href={studioHref}
                 target="_blank"

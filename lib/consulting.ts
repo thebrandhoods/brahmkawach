@@ -1,4 +1,4 @@
-import { contact, whatsappMessageHref } from "@/lib/content";
+import { contact, payments, whatsappMessageHref } from "@/lib/content";
 
 export const consultingProfile = {
   name: "Chandan Girdhar",
@@ -185,9 +185,7 @@ export const consultingProfile = {
   ],
 } as const;
 
-export const bookHref = whatsappMessageHref(
-  "Hi Chandan, I would like to book a 15-minute consultation (₹11,000, excl. GST). Please share the next available slot.",
-);
+export const bookHref = payments.consultation;
 
 export const askHref = whatsappMessageHref(
   "Hi Chandan, I have a question before booking a consultation.",
