@@ -76,8 +76,8 @@ export function SiteFooter({ year }: { year: number }) {
             </a>
 
             <p className="mt-5 max-w-xs text-[0.85rem] leading-relaxed text-cream-50/60">
-              Natural crystal bracelets and private Vedic guidance from Satya
-              Vastu Studio, New Delhi.
+              Natural crystal bracelets and private Vedic guidance from Satva
+              Vastu Studio — Delhi | Uttarakhand | Chandigarh | Noida | Ludhiana.
             </p>
 
             <Image
@@ -90,7 +90,7 @@ export function SiteFooter({ year }: { year: number }) {
 
             <p className="mt-6 flex items-center gap-3 text-[0.56rem] font-semibold uppercase tracking-[0.2em] text-gold-300/65">
               <span aria-hidden className="h-px w-6 bg-gold-300/35" />
-              By appointment · New Delhi
+              By appointment · {contact.location}
             </p>
           </div>
 
@@ -163,15 +163,6 @@ export function SiteFooter({ year }: { year: number }) {
                   {contact.phone}
                 </a>
               </li>
-              <li>
-                <a
-                  href={contact.phoneAltHref}
-                  className="flex items-center gap-2.5 transition-colors hover:text-cream-50"
-                >
-                  <Phone className="h-4 w-4 shrink-0 text-gold-400" />
-                  {contact.phoneAlt}
-                </a>
-              </li>
             </ul>
 
             <div className="mt-5 border-t border-cream-50/10 pt-4">
@@ -206,7 +197,7 @@ export function SiteFooter({ year }: { year: number }) {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-cream-50/10 pt-6 text-[0.72rem] text-cream-50/55 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} BrahmKawach by Satya Vastu Studio. All rights
+            © {year} BrahmKawach by Satva Vastu Studio. All rights
             reserved.
           </p>
           <div className="flex items-center gap-5">

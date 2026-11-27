@@ -19,6 +19,7 @@ import {
 } from "@/components/icons";
 import { Media } from "@/components/media";
 import { RecognitionGrid } from "@/components/recognition-grid";
+import { Services } from "@/components/sections/services";
 import { SectionIntro } from "@/components/section-intro";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -858,6 +859,8 @@ export default async function ConsultationsPage() {
             </ul>
           </div>
         </section>
+
+        <Services />
 
         <section
           aria-labelledby="book-heading"

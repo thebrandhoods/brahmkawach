@@ -303,7 +303,7 @@ export function HeroVisual() {
       <div className="absolute left-5 top-6 z-40 hidden items-center gap-3 lg:flex">
         <span className="h-px w-8 bg-gold-300/45" />
         <span className="text-[0.55rem] font-semibold uppercase tracking-[0.3em] text-cream-50/45">
-          Est. New Delhi
+          Est. Delhi
         </span>
       </div>
 

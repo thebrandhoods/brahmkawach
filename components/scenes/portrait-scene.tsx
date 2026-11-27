@@ -144,7 +144,7 @@ export function PortraitScene() {
           fill="#e0c795"
           fillOpacity="0.45"
         >
-          SATYA VASTU STUDIO
+          SATVA VASTU STUDIO
         </text>
 
         <rect width="400" height="500" fill="url(#portrait-vignette)" />

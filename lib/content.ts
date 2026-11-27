@@ -55,16 +55,24 @@ export const instagramUrl = "https://www.instagram.com/chandangirdharbb";
 export const facebookUrl = "https://www.facebook.com/Satvastustudio53";
 export const youtubeUrl = "https://www.youtube.com/@Satvavastustudio";
 
+export const locations = [
+  "Delhi",
+  "Uttarakhand",
+  "Chandigarh",
+  "Noida",
+  "Ludhiana",
+] as const;
+
+export const locationLabel = locations.join(" | ");
+
 // Replace these with the studio's real details before launch.
 export const contact = {
-  studio: "Satya Vastu Studio",
-  location: "New Delhi, India",
-  phone: "+91 91155 39539",
-  phoneHref: "tel:+919115539539",
-  whatsapp: "+91 91155 39539",
-  whatsappHref: "https://wa.me/919115539539",
-  phoneAlt: "+91 75340 00008",
-  phoneAltHref: "tel:+91753400008",
+  studio: "Satva Vastu Studio",
+  location: locationLabel,
+  phone: "+91 75340 00008",
+  phoneHref: "tel:+91753400008",
+  whatsapp: "+91 75340 00008",
+  whatsappHref: "https://wa.me/91753400008",
 } as const;
 
 export const whatsappMessageHref = (message: string) =>
@@ -73,7 +81,7 @@ export const whatsappMessageHref = (message: string) =>
 export const navigation = [
   { label: "Home", href: "#home" },
   { label: "Bracelets", href: "#shop" },
-  { label: "Consultations", href: "#consultations" },
+  { label: "Consultations", href: "/consultations" },
   { label: "Reels", href: "#reels" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
@@ -139,7 +147,7 @@ export const services: Service[] = [
 
 export const consultations = services.map((service) => ({
   label: service.title,
-  href: `#service-${service.slug}`,
+  href: `/consultations#service-${service.slug}`,
 }));
 
 export const bracelets: Bracelet[] = [
@@ -223,6 +231,124 @@ export const bracelets: Bracelet[] = [
     imageAlt:
       "Money Magnet bracelet with tiger's eye and green stones on a brass tray",
   },
+  {
+    slug: "clear-quartz",
+    name: "Clear Quartz",
+    property: "A stone of clarity, purity & divine connection",
+    description:
+      "The clearest of the quartz family. Traditionally worn to settle a busy mind and hold a single intention plainly.",
+    image: "/images/bracelets/clear-quartz.jpeg",
+    imageAlt: "Clear Quartz bracelet with transparent crystal beads on a pale surface",
+  },
+  {
+    slug: "chakra-harmony",
+    name: "Chakra Harmony",
+    property: "A bracelet for balance & alignment",
+    description:
+      "A softer, evenly weighted chakra sequence — a gentle reminder to keep the whole system in view, not one stone.",
+    image: "/images/bracelets/chakra-harmony.jpeg",
+    imageAlt:
+      "Chakra Harmony bracelet with a balanced sequence of coloured stone beads",
+  },
+  {
+    slug: "mother-of-pearl",
+    name: "Mother of Pearl",
+    property: "A stone of calm, care & gentle strength",
+    description:
+      "A quiet, luminous shell bracelet traditionally worn for calm, protection and a softer relationship with change.",
+    image: "/images/bracelets/mother-of-pearl.jpeg",
+    imageAlt: "Mother of Pearl bracelet with iridescent pale shell beads",
+  },
+  {
+    slug: "citrine",
+    name: "Citrine",
+    property: "A stone of abundance & joy",
+    description:
+      "Sun-coloured and warm. Traditionally carried for confidence, generosity and a lighter, more open mood.",
+    image: "/images/bracelets/citrine.jpeg",
+    imageAlt: "Citrine bracelet with golden yellow stone beads",
+  },
+  {
+    slug: "howlite",
+    name: "Howlite",
+    property: "A stone of calm & awareness",
+    description:
+      "A pale, grounding stone traditionally worn to slow a racing mind and make room for patience.",
+    image: "/images/bracelets/howlite.jpeg",
+    imageAlt: "Howlite bracelet with white stone beads veined in grey",
+  },
+  {
+    slug: "selenite",
+    name: "Selenite",
+    property: "A stone of clarity, purity & divine connection",
+    description:
+      "A bright, translucent stone traditionally kept close for clarity, clearing and a sense of quiet space.",
+    image: "/images/bracelets/selenite.jpeg",
+    imageAlt: "Selenite bracelet with translucent white beads on a pale surface",
+  },
+  {
+    slug: "bloodstone",
+    name: "African Bloodstone",
+    property: "A stone of vitality, healing & protection",
+    description:
+      "A deep green stone flecked with red. Traditionally worn for stamina, recovery and steady resolve.",
+    image: "/images/bracelets/bloodstone.jpeg",
+    imageAlt: "African Bloodstone bracelet with dark green beads flecked with red",
+  },
+  {
+    slug: "red-coral",
+    name: "Red Coral",
+    property: "A stone of vitality, protection & courage",
+    description:
+      "A warm red bracelet traditionally associated with energy, confidence and forward momentum.",
+    image: "/images/bracelets/red-coral.jpeg",
+    imageAlt: "Red Coral bracelet with deep red polished beads",
+  },
+  {
+    slug: "golden-obsidian",
+    name: "Golden Obsidian",
+    property: "A stone of protection, clarity & manifestation",
+    description:
+      "A dark stone with a gold sheen. Traditionally worn to keep boundaries clear while holding an intention steady.",
+    image: "/images/bracelets/golden-obsidian.jpeg",
+    imageAlt: "Golden Obsidian bracelet with black beads and a gold shimmer",
+  },
+  {
+    slug: "rhodonite",
+    name: "Rhodonite",
+    property: "A stone of compassion & balance",
+    description:
+      "A rose-pink stone with black veining, traditionally worn for emotional steadiness and kinder relationships.",
+    image: "/images/bracelets/rhodonite.jpeg",
+    imageAlt: "Rhodonite bracelet with pink beads veined in black",
+  },
+  {
+    slug: "hakik-agate",
+    name: "Hakik (Agate)",
+    property: "A stone of strength, protection & grounding",
+    description:
+      "A classic grounding bead, traditionally worn for stability, protection and an even footing through the day.",
+    image: "/images/bracelets/hakik-agate.jpeg",
+    imageAlt: "Hakik agate bracelet with dark banded stone beads",
+  },
+  {
+    slug: "turquoise",
+    name: "Natural Turquoise",
+    property: "A stone of protection & good fortune",
+    description:
+      "A bright blue-green stone traditionally carried for protection, luck and clear communication.",
+    image: "/images/bracelets/turquoise.jpeg",
+    imageAlt: "Natural Turquoise bracelet with blue-green stone beads",
+  },
+  {
+    slug: "mookaite-jasper",
+    name: "Mookaite Jasper",
+    property: "A stone of vitality, strength & adaptability",
+    description:
+      "An earthy Australian jasper traditionally worn for stamina, flexibility and steady forward movement.",
+    image: "/images/bracelets/mookaite-jasper.jpeg",
+    imageAlt: "Mookaite Jasper bracelet with earthy red and yellow stone beads",
+  },
 ];
 
 export const reels: Reel[] = [
@@ -294,29 +420,6 @@ export const recognition: RecognitionMoment[] = [
   },
 ];
 
-export const promises = [
-  {
-    title: "One holistic view",
-    description: "Bracelets, astrology and Vastu read together, not apart.",
-    icon: "lotus",
-  },
-  {
-    title: "Guidance you can use",
-    description: "A clear next step, not a page of predictions.",
-    icon: "shield",
-  },
-  {
-    title: "Natural, chosen by hand",
-    description: "Imported crystal bracelets, selected one by one.",
-    icon: "gem",
-  },
-  {
-    title: "Private, always",
-    description: "One-to-one sessions, held in confidence.",
-    icon: "users",
-  },
-] as const;
-
 export const heroPromises = [
   { title: "100% natural", note: "Crystal, not glass" },
   { title: "Imported", note: "Sourced with care" },
@@ -327,28 +430,14 @@ export const heroPromises = [
 export const marqueeWords = [
   "Vedic consultations",
   "Chosen by hand",
-  "New Delhi",
+  "Delhi",
+  "Uttarakhand",
+  "Chandigarh",
+  "Noida",
+  "Ludhiana",
   "Private sessions",
   "Gift-ready",
   "Natural crystal",
-] as const;
-
-export const ritual = [
-  {
-    title: "Choose by intention",
-    description:
-      "Start with the state you want more of, not the stone that photographs best.",
-  },
-  {
-    title: "Wear it daily",
-    description:
-      "Let the bracelet sit against the skin and become part of the ordinary day.",
-  },
-  {
-    title: "Return to the practice",
-    description:
-      "A stone is a reminder. The ritual is the attention you bring back to it.",
-  },
 ] as const;
 
 export const formatPrice = (value: number) =>

@@ -39,7 +39,7 @@ export default function Image() {
               transform: "rotate(45deg)",
             }}
           />
-          <span>Satya Vastu Studio — New Delhi</span>
+          <span>Satva Vastu Studio — Delhi</span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>

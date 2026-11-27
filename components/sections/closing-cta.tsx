@@ -35,14 +35,9 @@ export function ClosingCta() {
 
       <div className="container-page relative grid gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-20">
         <div>
-          <div className="flex items-center gap-3">
-            <span aria-hidden className="h-px w-8 bg-gold-300/40" />
-            <p className="eyebrow text-cream-50/60">Begin here</p>
-          </div>
-
           <h2
             id="begin-heading"
-            className="mt-5 max-w-2xl font-display text-[clamp(2.8rem,5.6vw,4.8rem)] leading-[0.94] tracking-[-0.02em]"
+            className="max-w-2xl font-display text-[clamp(2.8rem,5.6vw,4.8rem)] leading-[0.94] tracking-[-0.02em]"
           >
             Begin with{" "}
             <span className="italic text-gold-200">one question.</span>
@@ -90,7 +85,7 @@ export function ClosingCta() {
               <div>
                 <p className="eyebrow text-gold-300/80">The studio</p>
                 <p className="mt-2 font-display text-2xl leading-tight">
-                  Satya Vastu Studio
+                  Satva Vastu Studio
                 </p>
               </div>
               <Image
@@ -123,15 +118,6 @@ export function ClosingCta() {
                 >
                   <Phone className="h-4 w-4 shrink-0 text-gold-400" />
                   {contact.phone}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={contact.phoneAltHref}
-                  className="flex items-center gap-3 transition-colors hover:text-cream-50"
-                >
-                  <Phone className="h-4 w-4 shrink-0 text-gold-400" />
-                  {contact.phoneAlt}
                 </a>
               </li>
               <li className="flex items-center gap-3">

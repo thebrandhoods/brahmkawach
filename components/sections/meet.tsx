@@ -55,7 +55,7 @@ export function Meet() {
                 Chandan Girdhar
               </span>
               <span className="mt-1 block text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-ink-500">
-                Founder, Satya Vastu Studio
+                Founder, Satva Vastu Studio
               </span>
             </figcaption>
           </figure>
@@ -72,7 +72,8 @@ export function Meet() {
 
             <p className="mt-6 max-w-xl text-[0.97rem] leading-relaxed text-ink-700">
               Chandan Girdhar is an astrologer, numerologist and Vastu
-              consultant based in New Delhi. His work brings the chart, the
+              consultant based in Delhi, with offices in Uttarakhand, Chandigarh,
+              Noida and Ludhiana. His work brings the chart, the
               home and the everyday decision into one conversation.
             </p>
             <p className="mt-4 max-w-xl text-[0.97rem] leading-relaxed text-ink-700">
@@ -114,7 +115,7 @@ export function Meet() {
               <div>
                 <p className="eyebrow text-ink-500">Based in</p>
                 <p className="mt-1.5 text-sm font-medium text-forest-950">
-                  New Delhi, India
+                  Delhi | Uttarakhand | Chandigarh | Noida | Ludhiana
                 </p>
               </div>
               <div>

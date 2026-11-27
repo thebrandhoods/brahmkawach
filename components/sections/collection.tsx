@@ -4,7 +4,6 @@ import { SectionIntro } from "@/components/section-intro";
 import {
   bracelets,
   contact,
-  ritual,
   whatsappMessageHref,
   type Bracelet,
 } from "@/lib/content";
@@ -112,8 +111,8 @@ export function Collection() {
       <div className="container-page relative">
         <SectionIntro
           eyebrow="The bracelets"
-          title="Wear the intention you want to live by."
-          description="Eight hand-selected crystal bracelets, each chosen for a different intention. Start with what you need more of, not what photographs best."
+          title="Wear the intention."
+          description="A hand-selected collection of natural crystal bracelets, each chosen for a different intention. Start with what you need more of, not what photographs best."
           action={
             <a
               href={contact.whatsappHref}
@@ -133,60 +132,6 @@ export function Collection() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col gap-5 border border-forest-950/15 bg-cream-50 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-          <div className="max-w-xl">
-            <p className="eyebrow text-gold-600">Not sure which stone?</p>
-            <p className="mt-2 font-display text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.08] text-forest-950">
-              Tell Chandan what you are carrying. He will point you to the
-              bracelet that fits.
-            </p>
-          </div>
-          <a
-            href={whatsappMessageHref(
-              "Hi Chandan, I would like help choosing the right bracelet.",
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-outline-dark shrink-0"
-          >
-            <WhatsApp className="h-4 w-4" />
-            Ask on WhatsApp
-          </a>
-        </div>
-
-        <div className="mt-16 border-t border-cream-300 pt-8">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="eyebrow text-gold-600">The ritual</p>
-              <h3 className="mt-2 font-display text-[clamp(1.7rem,3vw,2.4rem)] leading-[1.05] text-forest-950">
-                How a bracelet becomes a practice.
-              </h3>
-            </div>
-            <p className="max-w-sm text-[0.82rem] leading-relaxed text-ink-500">
-              Three quiet steps. No rush, and nothing to prove.
-            </p>
-          </div>
-
-          <ol className="mt-6 grid gap-px border border-cream-300 bg-cream-300 sm:grid-cols-3">
-            {ritual.map((step) => (
-              <li
-                key={step.title}
-                className="group bg-cream-50 p-6 transition-colors hover:bg-cream-100"
-              >
-                <span
-                  aria-hidden
-                  className="block h-8 w-px bg-gold-500/45 transition-all duration-500 group-hover:h-12 group-hover:bg-gold-500/70"
-                />
-                <h4 className="mt-5 font-display text-xl leading-tight text-forest-950">
-                  {step.title}
-                </h4>
-                <p className="mt-2 text-[0.82rem] leading-relaxed text-ink-500">
-                  {step.description}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </div>
       </div>
     </section>
   );

@@ -1,14 +1,13 @@
+import { BookingBar } from "@/components/booking-bar";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Marquee } from "@/components/marquee";
 import { Hero } from "@/components/sections/hero";
 import { Meet } from "@/components/sections/meet";
-import { Services } from "@/components/sections/services";
 import { Collection } from "@/components/sections/collection";
 import { ReelsRail } from "@/components/sections/reels";
-import { Promises } from "@/components/sections/promises";
 import { ClosingCta } from "@/components/sections/closing-cta";
-import { contact, instagramUrl, services } from "@/lib/content";
+import { instagramUrl, services } from "@/lib/content";
 import { getCurrentYear } from "@/lib/site";
 
 const structuredData = {
@@ -16,14 +15,14 @@ const structuredData = {
   "@type": "ProfessionalService",
   "@id": "https://brahmkawach.com/#studio",
   name: "BrahmKawach",
-  alternateName: "BrahmKawach by Satya Vastu Studio",
+  alternateName: "BrahmKawach by Satva Vastu Studio",
   url: "https://brahmkawach.com",
   description:
-    "Natural crystal bracelets and private astrology, numerology and Vastu consultations with Chandan Girdhar in New Delhi.",
+    "Natural crystal bracelets and private astrology, numerology and Vastu consultations with Chandan Girdhar across Delhi, Uttarakhand, Chandigarh, Noida and Ludhiana.",
   priceRange: "₹₹",
   address: {
     "@type": "PostalAddress",
-    addressLocality: contact.location.replace(", India", ""),
+    addressLocality: "Delhi",
     addressCountry: "IN",
   },
   founder: {
@@ -54,15 +53,14 @@ export default async function Home() {
 
   return (
     <>
+      <BookingBar />
       <SiteHeader />
       <main id="main" className="flex-1">
+        <Collection />
         <Hero />
         <Marquee />
         <Meet />
-        <Services />
-        <Collection />
         <ReelsRail />
-        <Promises />
         <ClosingCta />
       </main>
       <SiteFooter year={year} />

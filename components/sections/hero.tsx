@@ -19,7 +19,8 @@ export function Hero() {
           <div className="animate-rise flex items-center gap-3">
             <span aria-hidden className="h-1.5 w-1.5 rotate-45 bg-gold-300" />
             <p className="eyebrow text-gold-300/90">
-              Satya Vastu Studio — New Delhi
+              Satva Vastu Studio — Delhi | Uttarakhand | Chandigarh | Noida |
+              Ludhiana
             </p>
           </div>
 

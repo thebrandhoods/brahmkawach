@@ -86,7 +86,7 @@ export function Services() {
                       Chandan Girdhar
                     </p>
                     <p className="mt-1.5 text-[0.55rem] font-semibold uppercase tracking-[0.16em] text-cream-50/45">
-                      Founder · Satya Vastu Studio
+                      Founder · Satva Vastu Studio
                     </p>
                   </div>
                 </div>
@@ -126,7 +126,7 @@ export function Services() {
                     <span className="grid h-7 w-7 shrink-0 place-items-center border border-cream-50/15 text-gold-400">
                       <MapPin className="h-3.5 w-3.5" />
                     </span>
-                    New Delhi, India
+                    Delhi | Uttarakhand | Chandigarh | Noida | Ludhiana
                   </li>
                 </ul>
 

@@ -66,7 +66,7 @@ export function MobileMenu({
                 BrahmKawach
               </span>
               <span className="mt-1.5 block text-[0.47rem] font-medium tracking-[0.32em] text-cream-50/55">
-                BY SATYA VASTU STUDIO
+                BY SATVA VASTU STUDIO
               </span>
             </span>
           </a>
@@ -177,7 +177,7 @@ export function MobileMenu({
             </li>
           </ul>
           <p className="mt-4 text-[0.56rem] font-semibold uppercase tracking-[0.22em] text-cream-50/35">
-            By appointment · New Delhi
+            By appointment · {contact.location}
           </p>
         </div>
       </div>

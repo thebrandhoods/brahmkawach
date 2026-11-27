@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "BrahmKawach — Natural Crystal Bracelets & Vedic Consultations",
   description:
-    "Hand-selected natural crystal bracelets by Satya Vastu Studio, and private astrology, tarot, numerology and Vastu consultations with Chandan Girdhar in New Delhi.",
+    "Hand-selected natural crystal bracelets by Satva Vastu Studio, and private astrology, tarot, numerology and Vastu consultations with Chandan Girdhar across Delhi, Uttarakhand, Chandigarh, Noida and Ludhiana.",
   keywords: [
     "crystal bracelets",
     "BrahmKawach",
@@ -35,10 +35,10 @@ export const metadata: Metadata = {
     "vastu consultancy",
     "numerology",
     "tarot reading",
-    "Satya Vastu Studio",
+    "Satva Vastu Studio",
   ],
   authors: [{ name: "Chandan Girdhar" }],
-  creator: "BrahmKawach by Satya Vastu Studio",
+  creator: "BrahmKawach by Satva Vastu Studio",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -46,14 +46,14 @@ export const metadata: Metadata = {
     siteName: "BrahmKawach",
     title: "BrahmKawach — Wear the Power of Natural Crystals",
     description:
-      "Hand-selected crystal bracelets and private Vedic consultations with Chandan Girdhar, New Delhi.",
+      "Hand-selected crystal bracelets and private Vedic consultations with Chandan Girdhar across Delhi, Uttarakhand, Chandigarh, Noida and Ludhiana.",
     locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
     title: "BrahmKawach — Wear the Power of Natural Crystals",
     description:
-      "Hand-selected crystal bracelets and private Vedic consultations with Chandan Girdhar, New Delhi.",
+      "Hand-selected crystal bracelets and private Vedic consultations with Chandan Girdhar across Delhi, Uttarakhand, Chandigarh, Noida and Ludhiana.",
   },
   robots: { index: true, follow: true },
 };

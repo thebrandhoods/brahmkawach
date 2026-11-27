@@ -8,11 +8,9 @@ import {
   ChevronDown,
   Instagram,
   Menu,
-  Search,
   WhatsApp,
 } from "@/components/icons";
 import { MobileMenu } from "@/components/mobile-menu";
-import { SiteSearch } from "@/components/site-search";
 import {
   contact,
   formatPrice,
@@ -37,7 +35,6 @@ export function SiteHeader() {
   const sectionHref = (href: string) =>
     isHome || !href.startsWith("#") ? href : `/${href}`;
   const [menuOpen, setMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
   const [consultOpen, setConsultOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string>("home");
@@ -137,43 +134,8 @@ export function SiteHeader() {
     return () => menu.removeEventListener("keydown", onKeyDown);
   }, [consultOpen]);
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) {
-        return;
-      }
-
-      const target = event.target as HTMLElement | null;
-      const tag = target?.tagName;
-
-      if (
-        tag === "INPUT" ||
-        tag === "TEXTAREA" ||
-        tag === "SELECT" ||
-        target?.isContentEditable
-      ) {
-        return;
-      }
-
-      event.preventDefault();
-      setConsultOpen(false);
-      setMenuOpen(false);
-      setSearchOpen(true);
-    };
-
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, []);
-
-  const openSearch = () => {
-    setConsultOpen(false);
-    setMenuOpen(false);
-    setSearchOpen(true);
-  };
-
   const openMenu = () => {
     setConsultOpen(false);
-    setSearchOpen(false);
     setMenuOpen(true);
   };
 
@@ -274,7 +236,7 @@ export function SiteHeader() {
                   {services.map((service) => (
                     <li key={service.slug}>
                       <a
-                        href={sectionHref(`#service-${service.slug}`)}
+                        href={`/consultations#service-${service.slug}`}
                         onClick={() => setConsultOpen(false)}
                         className="group flex items-center justify-between gap-3 px-3.5 py-2.5 transition-colors hover:bg-white/5"
                       >
@@ -323,34 +285,6 @@ export function SiteHeader() {
         </nav>
 
         <div className="ml-auto flex items-center gap-1 lg:ml-4">
-          <button
-            type="button"
-            onClick={openSearch}
-            className="group hidden h-10 items-center gap-2 border border-cream-50/15 px-3 text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-cream-50/65 transition-colors hover:border-gold-300/40 hover:text-cream-50 md:flex"
-            aria-label="Search"
-            aria-haspopup="dialog"
-            aria-expanded={searchOpen}
-            aria-keyshortcuts="/"
-          >
-            <Search className="h-4 w-4" />
-            <span>Search</span>
-            <kbd className="ml-1 border border-cream-50/15 px-1.5 py-0.5 text-[0.55rem] font-medium text-cream-50/45">
-              /
-            </kbd>
-          </button>
-
-          <button
-            type="button"
-            onClick={openSearch}
-            className="icon-btn md:hidden"
-            aria-label="Search"
-            aria-haspopup="dialog"
-            aria-expanded={searchOpen}
-            aria-keyshortcuts="/"
-          >
-            <Search className="h-[18px] w-[18px]" />
-          </button>
-
           <a
             href={instagramUrl}
             target="_blank"
@@ -398,7 +332,6 @@ export function SiteHeader() {
       />
 
       <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
-      <SiteSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
     </header>
   );
 }
