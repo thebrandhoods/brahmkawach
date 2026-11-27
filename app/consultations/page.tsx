@@ -4,17 +4,12 @@ import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
-  Calendar,
   Compass,
   Hash,
   LotusMark,
-  MapPin,
-  Phone,
   ShieldCheck,
   Sparkle,
   Sun,
-  Users,
 } from "@/components/icons";
 import { Media } from "@/components/media";
 import { RecognitionGrid } from "@/components/recognition-grid";
@@ -23,8 +18,8 @@ import { SectionIntro } from "@/components/section-intro";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ZodiacWheel } from "@/components/zodiac-wheel";
-import { contact, formatPrice, images } from "@/lib/content";
-import { askHref, bookHref, consultingProfile } from "@/lib/consulting";
+import { contact, images } from "@/lib/content";
+import { consultingProfile } from "@/lib/consulting";
 import { getCurrentYear } from "@/lib/site";
 
 const siteUrl = "https://brahmkawach.com";
@@ -220,31 +215,6 @@ export default async function ConsultationsPage() {
                   ))}
                 </ul>
 
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <a
-                    href={bookHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-gold min-h-12 px-6 text-[0.76rem]"
-                  >
-                    <ShieldCheck className="h-4 w-4" />
-                    Book it — {formatPrice(consultingProfile.price)}
-                  </a>
-                  <a
-                    href={askHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-outline-light min-h-12"
-                  >
-                    Ask a question
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                </div>
-
-                <p className="mt-4 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-cream-50/40">
-                  {consultingProfile.duration} · {consultingProfile.gstNote} ·
-                  Private, one-to-one
-                </p>
               </div>
 
               <div className="relative mx-auto w-full max-w-md lg:max-w-none">
@@ -285,36 +255,6 @@ export default async function ConsultationsPage() {
                     />
                   </div>
 
-                  <div className="absolute inset-x-5 bottom-5 border border-cream-50/15 bg-forest-950/85 p-4 backdrop-blur-md">
-                    <div className="flex items-end justify-between gap-4">
-                      <div>
-                        <p className="eyebrow text-gold-300/80">
-                          Private consultation
-                        </p>
-                        <p className="mt-1.5 font-display text-2xl leading-none">
-                          {consultingProfile.duration}
-                        </p>
-                      </div>
-                      <div className="text-right">
-                        <p className="font-display text-2xl leading-none tabular-nums">
-                          {formatPrice(consultingProfile.price)}
-                        </p>
-                        <p className="mt-1.5 text-[0.5rem] font-semibold uppercase tracking-[0.16em] text-cream-50/40">
-                          {consultingProfile.gstNote}
-                        </p>
-                      </div>
-                    </div>
-
-                    <a
-                      href={bookHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-4 flex min-h-10 items-center justify-between gap-3 border-t border-cream-50/10 pt-3 text-[0.58rem] font-semibold uppercase tracking-[0.15em] text-gold-200 transition-colors hover:text-gold-100"
-                    >
-                      Book your sitting
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
                 </div>
               </div>
             </div>
@@ -661,73 +601,6 @@ export default async function ConsultationsPage() {
               </article>
 
               <aside className="space-y-5">
-                <div className="relative overflow-hidden border border-forest-800 bg-forest-950 p-6 text-cream-50 sm:p-7">
-                  <div
-                    aria-hidden
-                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_0%,rgba(224,199,149,0.14),transparent_42%),radial-gradient(circle_at_88%_100%,rgba(63,143,108,0.16),transparent_46%)]"
-                  />
-
-                  <div className="relative">
-                    <p className="eyebrow text-gold-300/80">Book a sitting</p>
-                    <div className="mt-4 flex items-end justify-between gap-4">
-                      <p className="font-display text-[2.6rem] leading-none tabular-nums">
-                        {formatPrice(consultingProfile.price)}
-                      </p>
-                      <p className="pb-1 text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-cream-50/45">
-                        {consultingProfile.duration}
-                      </p>
-                    </div>
-                    <p className="mt-2 text-[0.68rem] text-cream-50/45">
-                      {consultingProfile.gstNote} · Private, one-to-one
-                    </p>
-
-                    <div aria-hidden className="mt-5 h-px bg-cream-50/10" />
-
-                    <ul className="mt-5 space-y-3 text-[0.8rem] text-cream-50/65">
-                      <li className="flex items-start gap-2.5">
-                        <Users className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
-                        Personalized one-to-one consultation
-                      </li>
-                      <li className="flex items-start gap-2.5">
-                        <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
-                        By appointment, online
-                      </li>
-                      <li className="flex items-start gap-2.5">
-                        <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
-                        {contact.location}
-                      </li>
-                    </ul>
-
-                    <a
-                      href={bookHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-gold mt-6 w-full"
-                    >
-                      <ShieldCheck className="h-4 w-4" />
-                      Book it
-                    </a>
-
-                    <a
-                      href={askHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-3 flex min-h-11 items-center justify-center gap-2 border border-cream-50/20 px-4 text-[0.6rem] font-semibold uppercase tracking-[0.13em] text-cream-50/75 transition-colors hover:border-gold-300/50 hover:text-cream-50"
-                    >
-                      Ask a question first
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-
-                    <a
-                      href={contact.phoneHref}
-                      className="mt-4 flex min-h-9 items-center justify-center gap-2 text-[0.68rem] text-cream-50/45 transition-colors hover:text-cream-50/75"
-                    >
-                      <Phone className="h-3.5 w-3.5" />
-                      {contact.phone}
-                    </a>
-                  </div>
-                </div>
-
                 <div className="border border-cream-300 bg-cream-50 p-6">
                   <p className="eyebrow text-gold-600">Specialties</p>
                   <ul className="mt-4 divide-y divide-cream-300">
@@ -861,55 +734,6 @@ export default async function ConsultationsPage() {
           </div>
         </section>
 
-        <section
-          aria-labelledby="book-heading"
-          className="relative isolate overflow-hidden border-t border-gold-500/20 bg-forest-950 py-16 text-cream-50 sm:py-20"
-        >
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_76%_18%,rgba(224,199,149,0.16),transparent_36%),radial-gradient(circle_at_14%_84%,rgba(63,143,108,0.15),transparent_40%)]"
-          />
-          <div aria-hidden className="stage-grid absolute inset-0 opacity-25" />
-
-          <div className="container-page relative grid gap-9 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16">
-            <div>
-              <div className="flex items-center gap-3">
-                <span aria-hidden className="h-px w-8 bg-gold-300/40" />
-                <p className="eyebrow text-cream-50/60">Book your sitting</p>
-              </div>
-              <h2
-                id="book-heading"
-                className="mt-4 max-w-2xl font-display text-[clamp(2.5rem,5vw,4.1rem)] leading-[0.96] tracking-[-0.02em]"
-              >
-                One conversation.{" "}
-                <span className="italic text-gold-200">A clearer next step.</span>
-              </h2>
-              <p className="mt-5 max-w-lg text-[0.95rem] leading-relaxed text-cream-50/65">
-                Bring the question as it is — career, business, marriage,
-                family, numbers, a home, or a feeling you cannot quite name.
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-              <a
-                href={bookHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-gold min-h-12 px-6 text-[0.76rem]"
-              >
-                <ShieldCheck className="h-4 w-4" />
-                Book it — {formatPrice(consultingProfile.price)}
-              </a>
-              <Link href="/#shop" className="btn btn-outline-light min-h-12">
-                Explore the bracelets
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-              <p className="text-center text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-cream-50/40 lg:text-right">
-                {consultingProfile.duration} · {consultingProfile.gstNote}
-              </p>
-            </div>
-          </div>
-        </section>
       </main>
 
       <SiteFooter year={year} />

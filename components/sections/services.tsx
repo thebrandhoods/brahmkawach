@@ -13,6 +13,7 @@ import { ZodiacWheel } from "@/components/zodiac-wheel";
 import {
   formatPrice,
   images,
+  instagramUrl,
   payments,
   services,
   whatsappMessageHref,
@@ -39,8 +40,13 @@ export function Services() {
           title="Six ways to work together."
           description="Every session is private, one-to-one, and grounded in what you can act on. Choose the question you are carrying right now."
           action={
-            <a href="/consultations" className="link-dark">
-              Read the full profile
+            <a
+              href={instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-dark"
+            >
+              See the full profile on Instagram
               <ArrowRight className="h-3.5 w-3.5" />
             </a>
           }
@@ -127,10 +133,12 @@ export function Services() {
                 </ul>
 
                 <a
-                  href="/consultations"
+                  href={instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="mt-6 inline-flex min-h-11 items-center gap-2 text-[0.62rem] font-semibold uppercase tracking-[0.15em] text-gold-200 transition-colors hover:text-gold-100"
                 >
-                  Full profile & booking
+                  Follow on Instagram
                   <ArrowRight className="h-3.5 w-3.5" />
                 </a>
               </div>

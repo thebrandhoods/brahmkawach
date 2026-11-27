@@ -261,11 +261,13 @@ export function SiteHeader() {
                   ))}
                 </ul>
                 <a
-                  href="/consultations"
+                  href={instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() => setConsultOpen(false)}
                   className="mt-1 flex items-center justify-between border-t border-cream-50/10 px-3.5 py-3 text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-gold-200 transition-colors hover:text-gold-100"
                 >
-                  Full profile & booking
+                  Follow on Instagram
                   <ArrowRight className="h-3.5 w-3.5" />
                 </a>
               </div>
