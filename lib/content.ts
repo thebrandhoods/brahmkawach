@@ -413,11 +413,11 @@ export const recognition: RecognitionMoment[] = [
   },
   {
     label: "Award",
-    title: "With Acharya Lav Bhushan",
+    title: "Dr Ajay Bhambi ji",
     caption: "Astro Maha Sangram",
     image: "/images/recognition/astro-mahesh-award.jpeg",
     imageAlt:
-      "Chandan Girdhar with Acharya Lav Bhushan at Astro Maha Sangram",
+      "Chandan Girdhar with Dr Ajay Bhambi ji at Astro Maha Sangram",
     focal: "50% 45%",
   },
   {
@@ -475,10 +475,10 @@ export const recognition: RecognitionMoment[] = [
   },
   {
     label: "Conclave",
-    title: "With a guest at the conclave",
+    title: "With Acharya Lav Bhushan",
     caption: "Astro Mahesh Conclave",
     image: "/images/recognition/conclave-guest.jpeg",
-    imageAlt: "Chandan Girdhar with a guest at the Astro Mahesh Conclave",
+    imageAlt: "Chandan Girdhar with Acharya Lav Bhushan at the conclave",
     focal: "50% 30%",
   },
   {

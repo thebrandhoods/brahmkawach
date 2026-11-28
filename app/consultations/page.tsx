@@ -96,7 +96,7 @@ const structuredData = {
     knowsLanguage: [...consultingProfile.languages],
     award: [
       "Iconic Honorary Doctorate Award, Iconic Peace Award Council, 2025–26",
-      "Astro Maha Sangram honour with Acharya Lav Bhushan",
+      "Dr Ajay Bhambi ji — Astro Maha Sangram honour",
     ],
     makesOffer: {
       "@type": "Offer",

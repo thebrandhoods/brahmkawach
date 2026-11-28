@@ -29,7 +29,7 @@ export function RecognitionGrid({ dense = false }: { dense?: boolean }) {
               tone="forest"
               className="h-full"
               objectPosition={moment.focal}
-              imageClassName="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+              imageClassName="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.035]"
             />
 
             <span className="absolute left-3 top-3 border border-cream-50/20 bg-forest-950/60 px-2 py-1 text-[0.5rem] font-semibold uppercase tracking-[0.14em] text-cream-50/85 backdrop-blur-sm">

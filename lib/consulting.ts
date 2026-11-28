@@ -11,7 +11,7 @@ export const consultingProfile = {
   ],
   tagline:
     "Personalized guidance for life, relationships, career, business, numbers, energy and spiritual concerns.",
-  verified: "Verified astrologer · Astrologer | Numerologist",
+  verified: "India’s top vastu consultant and numerologist",
   rating: 4.9,
   reviews: 38,
   consultationCount: 220,

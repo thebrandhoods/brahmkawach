@@ -67,7 +67,7 @@ export function Meet() {
             </div>
 
             <h2 className="mt-4 max-w-2xl font-display text-[clamp(2.3rem,4.4vw,3.6rem)] leading-[1.02] tracking-[-0.01em] text-forest-950">
-              A reading should leave you with a next step.
+              India’s top vastu consultant and numerologist
             </h2>
 
             <p className="mt-6 max-w-xl text-[0.97rem] leading-relaxed text-ink-700">
