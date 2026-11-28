@@ -17,7 +17,7 @@ export const consultingProfile = {
   consultationCount: 220,
   price: 11000,
   duration: "15 min",
-  gstNote: "Excl. GST",
+  gstNote: "Including GST",
   languages: ["Hindi", "English", "Punjabi", "Spanish", "Japanese"],
   specialties: [
     {

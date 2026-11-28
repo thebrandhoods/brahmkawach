@@ -405,19 +405,19 @@ export const recognition: RecognitionMoment[] = [
   },
   {
     label: "Event",
-    title: "Astro Mahesh Conclave",
-    caption: "Times Internet · Season 1",
+    title: "Award Function Times Internet",
+    caption: "Season 1",
     image: "/images/recognition/astro-mahesh-conclave.jpeg",
-    imageAlt:
-      "Chandan Girdhar at the Times Internet presents Astro Mahesh Conclave backdrop",
+    imageAlt: "Chandan Girdhar at the Times Internet award function",
     focal: "50% 45%",
   },
   {
-    label: "Recognition",
-    title: "Astro Mahesh honour",
-    caption: "Honoured on stage at the conclave",
+    label: "Award",
+    title: "With Acharya Lav Bhushan",
+    caption: "Astro Maha Sangram",
     image: "/images/recognition/astro-mahesh-award.jpeg",
-    imageAlt: "Chandan Girdhar receiving the Astro Mahesh award on stage",
+    imageAlt:
+      "Chandan Girdhar with Acharya Lav Bhushan at Astro Maha Sangram",
     focal: "50% 45%",
   },
   {
@@ -428,15 +428,6 @@ export const recognition: RecognitionMoment[] = [
     imageAlt:
       "Chandan Girdhar with a celebrity guest holding BrahmKawach gift pouches",
     focal: "50% 45%",
-  },
-  {
-    label: "Vastu",
-    title: "Reading a doorway",
-    caption: "On-site Vastu assessment",
-    image: "/images/recognition/vastu-site-indoor.jpeg",
-    imageAlt:
-      "Chandan Girdhar holding a brass measuring instrument at a doorway during a Vastu assessment",
-    focal: "50% 36%",
   },
   {
     label: "Vastu",
@@ -474,12 +465,12 @@ export const recognition: RecognitionMoment[] = [
     focal: "50% 38%",
   },
   {
-    label: "Conclave",
+    label: "Finance",
     title: "With Shri Radha Krishan ji",
-    caption: "Finance Minister · Astro Mahesh Conclave",
+    caption: "Finance Minister",
     image: "/images/recognition/astro-mahesh-finance-minister.jpeg",
     imageAlt:
-      "Chandan Girdhar with Finance Minister Shri Radha Krishan ji at the Astro Mahesh Conclave",
+      "Chandan Girdhar with Finance Minister Shri Radha Krishan ji",
     focal: "50% 38%",
   },
   {
@@ -491,11 +482,12 @@ export const recognition: RecognitionMoment[] = [
     focal: "50% 30%",
   },
   {
-    label: "Event",
-    title: "Astro Mahasangram Conclave",
-    caption: "Astrology conclave",
-    image: "/images/recognition/manila-gurdwara.jpeg",
-    imageAlt: "Chandan Girdhar at the Astro Mahasangram Conclave",
+    label: "Temple",
+    title: "Radha Rani Barsana Mandir",
+    caption: "Barsana, Uttar Pradesh",
+    image: "/images/recognition/radha-rani-barsana-mandir.jpeg",
+    imageAlt:
+      "Chandan Girdhar at the Radha Rani Barsana Mandir in Barsana, Uttar Pradesh",
     focal: "50% 30%",
   },
   {

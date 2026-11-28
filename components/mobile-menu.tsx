@@ -63,7 +63,7 @@ export function MobileMenu({
               className="h-10 w-auto object-contain"
             />
             <span className="leading-none">
-              <span className="block font-display text-[1.35rem] leading-none tracking-wide">
+              <span className="block font-wordmark text-[1rem] font-semibold uppercase leading-none tracking-[0.12em] text-gold-100 sm:text-[1.08rem]">
                 BrahmKawach
               </span>
               <span className="mt-1.5 block text-[0.47rem] font-medium tracking-[0.32em] text-cream-50/55">

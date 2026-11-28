@@ -27,7 +27,7 @@ const siteUrl = "https://brahmkawach.com";
 export const metadata: Metadata = {
   title: "Chandan Girdhar — Astrologer, Numerologist & Vastu Consultant",
   description:
-    "Book a private consultation with Chandan Girdhar — astrology, advanced numerology, Vastu, aura reading and spiritual guidance. 15-minute online sessions, ₹11,000 excl. GST.",
+    "Book a private consultation with Chandan Girdhar — astrology, advanced numerology, Vastu, aura reading and spiritual guidance. 15-minute online sessions, starting at ₹11,000 including GST.",
   keywords: [
     "Chandan Girdhar",
     "online astrologer",
@@ -96,7 +96,7 @@ const structuredData = {
     knowsLanguage: [...consultingProfile.languages],
     award: [
       "Iconic Honorary Doctorate Award, Iconic Peace Award Council, 2025–26",
-      "Astro Mahesh honour, Times Internet Astro Mahesh Conclave",
+      "Astro Maha Sangram honour with Acharya Lav Bhushan",
     ],
     makesOffer: {
       "@type": "Offer",

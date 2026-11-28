@@ -64,7 +64,7 @@ export function SiteFooter({ year }: { year: number }) {
                 className="h-10 w-auto object-contain transition-transform duration-500 group-hover:scale-105"
               />
               <span className="leading-none">
-                <span className="block font-display text-2xl tracking-wide">
+                <span className="block font-wordmark text-[1.2rem] font-semibold uppercase leading-none tracking-[0.12em] text-gold-100">
                   BrahmKawach
                 </span>
                 <span className="mt-1.5 block text-[0.47rem] tracking-[0.32em] text-cream-50/50">

@@ -22,21 +22,26 @@ export function BookingBar() {
         href={payments.consultation}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Book a private ${consultingProfile.duration} consultation for ${formatPrice(consultingProfile.price)} on Razorpay`}
+        aria-label={`Book a private ${consultingProfile.duration} consultation starting at ${formatPrice(consultingProfile.price)} including GST on Razorpay`}
         className="group container-page relative flex flex-col items-center gap-2.5 py-4 text-center transition-colors duration-300 hover:bg-white/[0.04] focus-visible:bg-white/[0.06] focus-visible:outline-none sm:gap-2 sm:py-5"
       >
-        <span className="flex items-center gap-3.5 sm:gap-8">
-          <span
-            aria-hidden
-            className="h-px w-8 bg-linear-to-r from-transparent to-gold-300/60 transition-colors duration-300 group-hover:to-gold-200 sm:w-24"
-          />
-          <span className="font-display text-[clamp(2.1rem,6vw,2.7rem)] leading-[0.9] tracking-[-0.02em] tabular-nums text-gold-100 transition-colors duration-300 group-hover:text-gold-200">
-            {formatPrice(consultingProfile.price)}
+        <span className="flex flex-col items-center gap-1">
+          <span className="text-[0.5rem] font-semibold uppercase tracking-[0.28em] text-cream-50/55 transition-colors duration-300 group-hover:text-cream-50/80">
+            Starting with
           </span>
-          <span
-            aria-hidden
-            className="h-px w-8 bg-linear-to-l from-transparent to-gold-300/60 transition-colors duration-300 group-hover:to-gold-200 sm:w-24"
-          />
+          <span className="flex items-center gap-3.5 sm:gap-8">
+            <span
+              aria-hidden
+              className="h-px w-8 bg-linear-to-r from-transparent to-gold-300/60 transition-colors duration-300 group-hover:to-gold-200 sm:w-24"
+            />
+            <span className="font-display text-[clamp(2.1rem,6vw,2.7rem)] leading-[0.9] tracking-[-0.02em] tabular-nums text-gold-100 transition-colors duration-300 group-hover:text-gold-200">
+              {formatPrice(consultingProfile.price)}
+            </span>
+            <span
+              aria-hidden
+              className="h-px w-8 bg-linear-to-l from-transparent to-gold-300/60 transition-colors duration-300 group-hover:to-gold-200 sm:w-24"
+            />
+          </span>
         </span>
 
         <span className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 leading-none">

@@ -153,6 +153,11 @@
     }
   }
 
+  .font-wordmark {
+    font-family: var(--font-cinzel), ui-serif, Georgia, "Times New Roman",
+      serif;
+  }
+
   .btn {
     position: relative;
     display: inline-flex;
