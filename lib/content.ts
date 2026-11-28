@@ -43,7 +43,6 @@ export type RecognitionMoment = {
   image: string;
   imageAlt: string;
   focal?: string;
-  wide?: boolean;
 };
 
 export const images = {
@@ -457,11 +456,12 @@ export const recognition: RecognitionMoment[] = [
     focal: "50% 40%",
   },
   {
-    label: "Client visit",
-    title: "A community visit",
-    caption: "In person, at their office",
+    label: "Visit",
+    title: "Manila gurdwara",
+    caption: "Manila, Philippines",
     image: "/images/recognition/community-visit.jpeg",
-    imageAlt: "A group at their office during a community visit",
+    imageAlt:
+      "Chandan Girdhar with the community at the Manila gurdwara in the Philippines",
     focal: "50% 45%",
   },
   {
@@ -491,12 +491,11 @@ export const recognition: RecognitionMoment[] = [
     focal: "50% 30%",
   },
   {
-    label: "Gurdwara",
-    title: "Manila gurdwara",
-    caption: "Manila, Philippines",
+    label: "Event",
+    title: "Astro Mahasangram Conclave",
+    caption: "Astrology conclave",
     image: "/images/recognition/manila-gurdwara.jpeg",
-    imageAlt:
-      "Chandan Girdhar in a yellow robe and garland at the Manila gurdwara in the Philippines",
+    imageAlt: "Chandan Girdhar at the Astro Mahasangram Conclave",
     focal: "50% 30%",
   },
   {
@@ -507,7 +506,6 @@ export const recognition: RecognitionMoment[] = [
     imageAlt:
       "A shelf of awards, trophies and certificates presented to Chandan Girdhar",
     focal: "50% 50%",
-    wide: true,
   },
 ];
 
