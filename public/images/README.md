@@ -7,7 +7,7 @@ styled placeholder with the filename in development.
 | File | Where it appears | Recommended crop |
 | --- | --- | --- |
 | `hero-bracelet.jpg` | Hero, right side | Portrait / square, 1600 × 1600 or larger |
-| `chandan-girdhar.jpg` | Meet Chandan | Landscape 4:3, 1400 × 1050 |
+| `chandan-girdhar-portrait.jpeg` | Meet Chandan, consultation profile | Portrait 3:4, 960 × 1280 |
 
 ## Reels
 
@@ -24,6 +24,12 @@ looping videos live in `public/videos/reels/`:
 The videos are self-hosted (360 × 640, muted) so the marquee can autoplay and
 loop without relying on Instagram's embed player. Replace a pair together if
 you swap a reel.
+
+## Recognition & events
+
+The “The work, in the room” galleries use the photos in `recognition/`. Keep the
+subject near the upper-middle of the frame; the cards crop to 4:5 and use a
+per-image focal point.
 
 Use compressed `.jpg` or `.webp` files. Next.js will optimise and serve modern
 formats automatically. The page is fully responsive with or without images.

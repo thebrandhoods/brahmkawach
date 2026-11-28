@@ -30,6 +30,7 @@ type MediaProps = {
   fallback?: ReactNode;
   className?: string;
   imageClassName?: string;
+  objectPosition?: string;
   fill?: boolean;
 };
 
@@ -43,6 +44,7 @@ export function Media({
   fallback,
   className = "",
   imageClassName = "",
+  objectPosition,
   fill = false,
 }: MediaProps) {
   const [ready, setReady] = useState(false);
@@ -110,6 +112,7 @@ export function Media({
         draggable={false}
         onLoad={() => setReady(true)}
         onError={() => setFailed(true)}
+        style={objectPosition ? { objectPosition } : undefined}
         className={`object-cover transition-opacity duration-700 ease-out ${
           ready && !failed ? "opacity-100" : "opacity-0"
         } ${imageClassName}`}

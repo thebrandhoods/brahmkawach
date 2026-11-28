@@ -3,7 +3,7 @@ import { recognition } from "@/lib/content";
 
 /**
  * Shared proof strip for the About section and the consultation profile.
- * Uses the same four real moments, with a designed fallback if an image fails.
+ * Uses the same real moments, with a designed fallback if an image fails.
  */
 export function RecognitionGrid({ dense = false }: { dense?: boolean }) {
   return (
@@ -28,6 +28,7 @@ export function RecognitionGrid({ dense = false }: { dense?: boolean }) {
               }
               tone="forest"
               className="h-full"
+              objectPosition={moment.focal}
               imageClassName="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
             />
 

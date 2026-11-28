@@ -42,11 +42,12 @@ export type RecognitionMoment = {
   caption: string;
   image: string;
   imageAlt: string;
+  focal?: string;
 };
 
 export const images = {
   hero: "/images/bracelets/brahmkawach-package.jpeg",
-  portrait: "/images/chandan-girdhar.jpeg",
+  portrait: "/images/chandan-girdhar-portrait.jpeg",
   logo: "/images/satva-vastu-logo.png",
   mark: "/images/satva-vastu-mark.png",
 } as const;
@@ -400,6 +401,7 @@ export const recognition: RecognitionMoment[] = [
     image: "/images/recognition/iconic-peace-award.jpeg",
     imageAlt:
       "Chandan Girdhar holding the Iconic Peace Award Council trophy and honorary doctorate certificate",
+    focal: "50% 30%",
   },
   {
     label: "Event",
@@ -408,6 +410,7 @@ export const recognition: RecognitionMoment[] = [
     image: "/images/recognition/astro-mahesh-conclave.jpeg",
     imageAlt:
       "Chandan Girdhar at the Times Internet presents Astro Mahesh Conclave backdrop",
+    focal: "50% 45%",
   },
   {
     label: "Recognition",
@@ -415,6 +418,7 @@ export const recognition: RecognitionMoment[] = [
     caption: "Honoured on stage at the conclave",
     image: "/images/recognition/astro-mahesh-award.jpeg",
     imageAlt: "Chandan Girdhar receiving the Astro Mahesh award on stage",
+    focal: "50% 45%",
   },
   {
     label: "Celebrity",
@@ -423,6 +427,67 @@ export const recognition: RecognitionMoment[] = [
     image: "/images/recognition/owner-with-celebrity.jpeg",
     imageAlt:
       "Chandan Girdhar with a celebrity guest holding BrahmKawach gift pouches",
+    focal: "50% 45%",
+  },
+  {
+    label: "Vastu",
+    title: "Reading a doorway",
+    caption: "On-site Vastu assessment",
+    image: "/images/recognition/vastu-site-indoor.jpeg",
+    imageAlt:
+      "Chandan Girdhar holding a brass measuring instrument at a doorway during a Vastu assessment",
+    focal: "50% 36%",
+  },
+  {
+    label: "Vastu",
+    title: "At the entrance",
+    caption: "On-site Vastu assessment",
+    image: "/images/recognition/vastu-site-exterior.jpeg",
+    imageAlt:
+      "Chandan Girdhar checking an exterior brick entrance with a brass measuring instrument",
+    focal: "50% 32%",
+  },
+  {
+    label: "Studio",
+    title: "At the studio desk",
+    caption: "Notes before a session",
+    image: "/images/recognition/studio-notes.jpeg",
+    imageAlt: "Chandan Girdhar writing notes at his studio desk",
+    focal: "50% 40%",
+  },
+  {
+    label: "Client visit",
+    title: "A community visit",
+    caption: "In person, at their office",
+    image: "/images/recognition/community-visit.jpeg",
+    imageAlt: "A group at their office during a community visit",
+    focal: "50% 45%",
+  },
+  {
+    label: "Award",
+    title: "Dhruvtara Astro Foundation",
+    caption: "Honoured at the foundation's event",
+    image: "/images/recognition/dhruvtara-award.jpeg",
+    imageAlt:
+      "Chandan Girdhar holding an award on stage at the Dhruvtara Astro Foundation event",
+    focal: "50% 38%",
+  },
+  {
+    label: "Conclave",
+    title: "With Shri Radha Krishan ji",
+    caption: "Finance Minister · Astro Mahesh Conclave",
+    image: "/images/recognition/astro-mahesh-finance-minister.jpeg",
+    imageAlt:
+      "Chandan Girdhar with Finance Minister Shri Radha Krishan ji at the Astro Mahesh Conclave",
+    focal: "50% 38%",
+  },
+  {
+    label: "Conclave",
+    title: "With a guest at the conclave",
+    caption: "Astro Mahesh Conclave",
+    image: "/images/recognition/conclave-guest.jpeg",
+    imageAlt: "Chandan Girdhar with a guest at the Astro Mahesh Conclave",
+    focal: "50% 30%",
   },
 ];
 
