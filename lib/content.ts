@@ -43,6 +43,7 @@ export type RecognitionMoment = {
   image: string;
   imageAlt: string;
   focal?: string;
+  wide?: boolean;
 };
 
 export const images = {
@@ -488,6 +489,25 @@ export const recognition: RecognitionMoment[] = [
     image: "/images/recognition/conclave-guest.jpeg",
     imageAlt: "Chandan Girdhar with a guest at the Astro Mahesh Conclave",
     focal: "50% 30%",
+  },
+  {
+    label: "Gurdwara",
+    title: "Manila gurdwara",
+    caption: "Manila, Philippines",
+    image: "/images/recognition/manila-gurdwara.jpeg",
+    imageAlt:
+      "Chandan Girdhar in a yellow robe and garland at the Manila gurdwara in the Philippines",
+    focal: "50% 30%",
+  },
+  {
+    label: "Awards",
+    title: "A shelf of honours",
+    caption: "Trophies, plaques and certificates",
+    image: "/images/recognition/awards-shelf.jpeg",
+    imageAlt:
+      "A shelf of awards, trophies and certificates presented to Chandan Girdhar",
+    focal: "50% 50%",
+    wide: true,
   },
 ];
 
