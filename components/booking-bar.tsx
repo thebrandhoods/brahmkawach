@@ -30,12 +30,17 @@ export function BookingBar() {
             aria-hidden
             className="hidden h-px w-8 bg-linear-to-r from-transparent to-gold-300/60 transition-colors duration-300 group-hover:to-gold-200 sm:block sm:w-24"
           />
-          <span className="flex items-baseline justify-center gap-x-3 whitespace-nowrap">
-            <span className="font-display text-[clamp(1.7rem,5.6vw,2.7rem)] leading-[0.9] tracking-[-0.02em] text-gold-100 transition-colors duration-300 group-hover:text-gold-200">
-              Starting with
+          <span className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
+            <span className="flex items-baseline gap-x-3 whitespace-nowrap">
+              <span className="font-display text-[clamp(1.7rem,5.6vw,2.7rem)] leading-[0.9] tracking-[-0.02em] text-gold-100 transition-colors duration-300 group-hover:text-gold-200">
+                Starting with
+              </span>
+              <span className="font-display text-[clamp(1.7rem,5.6vw,2.7rem)] leading-[0.9] tracking-[-0.02em] tabular-nums text-gold-100 transition-colors duration-300 group-hover:text-gold-200">
+                {formatPrice(consultingProfile.price)}
+              </span>
             </span>
-            <span className="font-display text-[clamp(1.7rem,5.6vw,2.7rem)] leading-[0.9] tracking-[-0.02em] tabular-nums text-gold-100 transition-colors duration-300 group-hover:text-gold-200">
-              {formatPrice(consultingProfile.price)}
+            <span className="font-display text-[clamp(1.7rem,5.6vw,2.7rem)] leading-[0.9] tracking-[-0.02em] text-gold-100 transition-colors duration-300 group-hover:text-gold-200">
+              {consultingProfile.gstNote}
             </span>
           </span>
           <span
@@ -51,10 +56,6 @@ export function BookingBar() {
           <span aria-hidden className="h-2.5 w-px bg-gold-300/30" />
           <span className="text-[0.5rem] font-semibold uppercase tracking-[0.24em] text-cream-50/55">
             {consultingProfile.duration}
-          </span>
-          <span aria-hidden className="h-2.5 w-px bg-gold-300/25" />
-          <span className="text-[0.5rem] font-semibold uppercase tracking-[0.22em] text-cream-50/40">
-            {consultingProfile.gstNote}
           </span>
           <span
             aria-hidden
