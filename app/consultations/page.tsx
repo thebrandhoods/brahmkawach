@@ -3,23 +3,21 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
-  ArrowRight,
+  ArrowUpRight,
   Compass,
   Hash,
   LotusMark,
   ShieldCheck,
   Sparkle,
   Sun,
+  WhatsApp,
 } from "@/components/icons";
-import { Media } from "@/components/media";
 import { RecognitionGrid } from "@/components/recognition-grid";
 import { Services } from "@/components/sections/services";
-import { SectionIntro } from "@/components/section-intro";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { ZodiacWheel } from "@/components/zodiac-wheel";
-import { contact, images } from "@/lib/content";
-import { consultingProfile } from "@/lib/consulting";
+import { contact, formatPrice, images, payments } from "@/lib/content";
+import { askHref, consultingProfile, studioHref } from "@/lib/consulting";
 import { getCurrentYear } from "@/lib/site";
 
 const siteUrl = "https://brahmkawach.com";
@@ -113,13 +111,15 @@ const structuredData = {
   },
 };
 
-function Rule({ tone = "light" }: { tone?: "light" | "dark" }) {
+const shell = "mx-auto w-full max-w-[1120px] px-5 sm:px-8";
+const card =
+  "rounded-2xl border border-cream-300 bg-cream-50 shadow-[0_1px_2px_rgba(16,37,26,0.03)]";
+
+function Dot() {
   return (
     <span
       aria-hidden
-      className={`mt-5 block h-px w-14 ${
-        tone === "dark" ? "bg-gold-300/45" : "bg-gold-500/45"
-      }`}
+      className="mt-[0.42rem] h-1.5 w-1.5 shrink-0 rotate-45 border border-gold-500/70"
     />
   );
 }
@@ -131,195 +131,271 @@ export default async function ConsultationsPage() {
     <>
       <SiteHeader />
 
-      <main id="main" className="flex-1">
-        <section
-          id="profile"
-          className="relative isolate overflow-hidden border-b border-gold-500/15 bg-forest-950 text-cream-50"
-        >
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_14%_16%,rgba(224,199,149,0.12),transparent_34%),radial-gradient(circle_at_86%_84%,rgba(63,143,108,0.16),transparent_42%)]"
-          />
-          <div aria-hidden className="stage-grid absolute inset-0 opacity-20" />
-          <div
-            aria-hidden
-            className="noise pointer-events-none absolute inset-0 opacity-[0.045] mix-blend-overlay"
-          />
-
-          <div className="container-page relative">
-            <div className="grid gap-14 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:py-20">
-              <div>
+      <main id="main" className="flex-1 bg-cream-100">
+        {/* Profile + consultation summary */}
+        <section id="profile" className="relative">
+          <div className={`${shell} py-8 sm:py-12`}>
+            <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+              <div className={`${card} p-6 sm:p-9`}>
                 <Link
                   href="/"
-                  className="inline-flex min-h-8 items-center gap-2 text-[0.58rem] font-semibold uppercase tracking-[0.18em] text-cream-50/50 transition-colors hover:text-cream-50"
+                  className="inline-flex min-h-8 items-center gap-2 text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-ink-500 transition-colors hover:text-forest-950"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   Back to BrahmKawach
                 </Link>
 
-                <div className="mt-8 flex items-center gap-3">
-                  <span aria-hidden className="relative flex h-2 w-2">
-                    <span className="absolute inset-0 animate-ping rounded-full bg-gold-300 opacity-50" />
-                    <span className="relative h-2 w-2 rounded-full bg-gold-300" />
-                  </span>
-                  <p className="eyebrow text-gold-300/85">
-                    {consultingProfile.verified}
-                  </p>
-                </div>
-
-                <h1 className="mt-4 font-display text-[clamp(3.4rem,7vw,6rem)] leading-[0.88] tracking-[-0.03em] text-cream-50 text-shadow-hero">
-                  Chandan{" "}
-                  <span className="italic text-gold-200">Girdhar</span>
+                <p className="mt-7 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-gold-600">
+                  {consultingProfile.verified}
+                </p>
+                <h1 className="mt-2 font-display text-[clamp(2.7rem,5.4vw,4rem)] leading-[0.98] tracking-[-0.015em] text-forest-950">
+                  Chandan Girdhar
                 </h1>
-
-                <p className="mt-5 max-w-2xl font-display text-[clamp(1.2rem,2vw,1.7rem)] italic leading-[1.25] text-cream-50/80">
+                <p className="mt-3 text-[0.86rem] leading-relaxed text-ink-500">
                   {consultingProfile.roles.join(" · ")}
                 </p>
 
-                <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.78rem]">
-                  <span className="flex items-center gap-2">
+                <div className="mt-7 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-forest-950 px-4 py-4 text-cream-50 sm:px-5">
+                  <div className="flex items-center gap-3.5">
+                    <Image
+                      src={images.portrait}
+                      alt=""
+                      width={96}
+                      height={96}
+                      priority
+                      className="h-12 w-12 shrink-0 rounded-full border border-gold-300/40 object-cover object-[50%_24%]"
+                    />
+                    <div>
+                      <p className="text-[0.88rem] font-semibold leading-tight">
+                        {consultingProfile.name}
+                      </p>
+                      <p className="mt-1 text-[0.68rem] text-cream-50/60">
+                        {consultingProfile.duration} · Private 1:1 online
+                        consultation
+                      </p>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <p className="font-display text-[1.7rem] leading-none tabular-nums text-gold-100">
+                      {formatPrice(consultingProfile.price)}
+                    </p>
+                    <p className="mt-1 text-[0.54rem] font-semibold uppercase tracking-[0.14em] text-cream-50/50">
+                      {consultingProfile.gstNote}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[0.74rem] text-ink-500">
+                  <span className="flex items-center gap-1.5">
                     <span
                       aria-hidden
-                      className="text-[0.68rem] tracking-[0.12em] text-gold-300"
+                      className="text-[0.62rem] tracking-[0.1em] text-gold-600"
                     >
                       ★★★★★
                     </span>
-                    <span className="font-semibold text-cream-50">
+                    <span className="font-semibold text-forest-950">
                       {consultingProfile.rating}
                     </span>
-                    <span className="text-cream-50/55">
-                      ({consultingProfile.reviews} reviews)
-                    </span>
+                    <span>({consultingProfile.reviews} reviews)</span>
                   </span>
-                  <span
-                    aria-hidden
-                    className="hidden h-3 w-px bg-cream-50/20 sm:block"
-                  />
-                  <span className="text-cream-50/55">
-                    {consultingProfile.consultationCount} consultations
-                  </span>
+                  {consultingProfile.stats
+                    .filter((stat) => stat.label !== "Consults")
+                    .map((stat) => (
+                      <span key={stat.label} className="flex items-center gap-3">
+                        <span
+                          aria-hidden
+                          className="h-3 w-px bg-cream-300"
+                        />
+                        <span>
+                          <span className="font-semibold text-forest-950">
+                            {stat.value}
+                          </span>{" "}
+                          {stat.label}
+                        </span>
+                      </span>
+                    ))}
                 </div>
 
-                <p className="mt-6 max-w-xl text-[0.98rem] leading-relaxed text-cream-50/70">
-                  {consultingProfile.tagline}
-                </p>
+                <div className="mt-7 border-t border-cream-200 pt-6">
+                  <h2 className="font-display text-[1.75rem] leading-tight text-forest-950">
+                    About the consultation
+                  </h2>
+                  <div className="mt-4 grid gap-5 sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:items-start">
+                    <div className="overflow-hidden rounded-xl border border-cream-300 bg-cream-100">
+                      <Image
+                        src={images.portrait}
+                        alt="Chandan Girdhar, astrologer, numerologist and Vastu consultant"
+                        width={960}
+                        height={1280}
+                        sizes="(min-width: 640px) 9.5rem, 100vw"
+                        className="aspect-[4/5] w-full object-cover object-[50%_24%]"
+                      />
+                    </div>
+                    <div className="space-y-3 text-[0.86rem] leading-relaxed text-ink-700">
+                      {consultingProfile.about.map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
+                      ))}
+                    </div>
+                  </div>
+                </div>
 
-                <ul className="mt-7 flex flex-wrap gap-2">
-                  {consultingProfile.specialties.map((specialty) => (
-                    <li
-                      key={specialty.title}
-                      className="border border-cream-50/15 bg-white/[0.035] px-3 py-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-cream-50/70"
-                    >
-                      {specialty.title}
-                    </li>
-                  ))}
-                </ul>
+                <div className="mt-7 border-t border-cream-200 pt-6">
+                  <h2 className="font-display text-[1.75rem] leading-tight text-forest-950">
+                    Booking your sitting
+                  </h2>
+                  <p className="mt-2 max-w-xl text-[0.84rem] leading-relaxed text-ink-500">
+                    Private, one-to-one consultation, held online for{" "}
+                    {consultingProfile.duration}. Consultations are available in{" "}
+                    {consultingProfile.languages.join(", ")}.
+                  </p>
 
-              </div>
-
-              <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-                <ZodiacWheel className="animate-spin-slow pointer-events-none absolute -inset-10 hidden text-gold-300/10 sm:block" />
-
-                <span
-                  aria-hidden
-                  className="absolute -left-3 -top-3 z-10 h-7 w-7 border-l border-t border-gold-300/55"
-                />
-                <span
-                  aria-hidden
-                  className="absolute -bottom-3 -right-3 z-10 h-7 w-7 border-b border-r border-gold-300/55"
-                />
-
-                <div className="relative border border-gold-300/25 bg-forest-900 p-2.5 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)]">
-                  <Media
-                    src={images.portrait}
-                    alt="Chandan Girdhar, astrologer, numerologist and Vastu consultant"
-                    sizes="(min-width: 1024px) 460px, (min-width: 640px) 448px, 100vw"
-                    priority
-                    tone="portrait"
-                    className="aspect-[4/5]"
-                    imageClassName="object-cover object-[50%_24%]"
-                  />
-
-                  <div
-                    aria-hidden
-                    className="pointer-events-none absolute inset-2.5 bg-linear-to-t from-forest-950/70 via-transparent to-forest-950/20"
-                  />
-
-                  <div className="absolute left-5 top-5 border border-cream-50/15 bg-forest-950/70 px-3 py-2 backdrop-blur-sm">
-                    <Image
-                      src={images.logo}
-                      alt="Satva Vastu Studio"
-                      width={1881}
-                      height={836}
-                      className="h-7 w-auto object-contain"
-                    />
+                  <div className="mt-5 overflow-hidden rounded-xl border border-cream-300 bg-cream-50">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-cream-300 px-4 py-3">
+                      <p className="text-[0.74rem] font-semibold text-forest-950">
+                        UPI, Cards, NetBanking
+                      </p>
+                      <p className="text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-gold-600">
+                        Razorpay
+                      </p>
+                    </div>
+                    <p className="px-4 py-3 text-[0.76rem] leading-relaxed text-ink-500">
+                      Sessions are confirmed after payment — secure checkout on
+                      Razorpay.
+                    </p>
                   </div>
 
+                  <a
+                    href={payments.consultation}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Book a private ${consultingProfile.duration} consultation for ${formatPrice(consultingProfile.price)} on Razorpay`}
+                    className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-forest-950 px-5 py-3.5 text-center text-[0.9rem] font-semibold text-cream-50 transition-colors hover:bg-forest-800"
+                  >
+                    Book a private consultation ·{" "}
+                    {formatPrice(consultingProfile.price)}
+                    <ArrowUpRight className="h-4 w-4 text-gold-200" />
+                  </a>
+                  <p className="mt-3 text-center text-[0.68rem] text-ink-500">
+                    {consultingProfile.duration} · Online ·{" "}
+                    {consultingProfile.gstNote}
+                  </p>
                 </div>
               </div>
-            </div>
 
-            <dl className="grid grid-cols-2 gap-px border-t border-cream-50/10 py-5 sm:grid-cols-4">
-              {[
-                ...consultingProfile.stats,
-                {
-                  value: String(consultingProfile.rating),
-                  label: "Rating",
-                },
-              ].map((stat) => (
-                <div
-                  key={stat.label}
-                  className="px-1 py-2 sm:border-l sm:border-cream-50/10 sm:px-5 sm:first:border-l-0 sm:first:pl-0"
-                >
-                  <dt className="text-[0.54rem] font-semibold uppercase tracking-[0.18em] text-cream-50/40">
-                    {stat.label}
-                  </dt>
-                  <dd className="mt-1 font-display text-2xl leading-none text-cream-50">
-                    {stat.value}
-                  </dd>
+              <aside className="lg:sticky lg:top-24">
+                <div className={`${card} p-6`}>
+                  <h2 className="font-display text-[1.65rem] leading-none text-forest-950">
+                    Consultation summary
+                  </h2>
+
+                  <div className="mt-5 flex items-start justify-between gap-4">
+                    <div>
+                      <p className="text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-forest-950">
+                        Private consultation
+                      </p>
+                      <p className="mt-1 text-[0.72rem] text-ink-500">
+                        {consultingProfile.duration} · Online · 1:1
+                      </p>
+                    </div>
+                    <p className="text-[0.84rem] font-semibold tabular-nums text-forest-950">
+                      {formatPrice(consultingProfile.price)}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 flex items-start justify-between gap-4 border-t border-cream-300 pt-4">
+                    <p className="font-display text-[1.6rem] leading-none text-forest-950">
+                      Total
+                    </p>
+                    <div className="text-right">
+                      <p className="font-display text-[1.6rem] leading-none tabular-nums text-forest-950">
+                        {formatPrice(consultingProfile.price)}
+                      </p>
+                      <p className="mt-1 text-[0.56rem] font-semibold uppercase tracking-[0.14em] text-ink-500">
+                        {consultingProfile.gstNote}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-5 border-t border-cream-300 pt-4">
+                    <h3 className="text-[0.82rem] font-semibold text-forest-950">
+                      After payment
+                    </h3>
+                    <p className="mt-1.5 text-[0.76rem] leading-relaxed text-ink-500">
+                      Sessions are confirmed after payment — secure checkout on
+                      Razorpay.
+                    </p>
+                    <a
+                      href={askHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex items-center gap-1.5 text-[0.76rem] font-semibold text-forest-950 underline decoration-gold-500/60 underline-offset-2 transition-colors hover:decoration-gold-500"
+                    >
+                      <WhatsApp className="h-3.5 w-3.5 text-gold-600" />
+                      Ask on WhatsApp
+                    </a>
+                  </div>
+
+                  <div className="mt-4">
+                    <h3 className="text-[0.82rem] font-semibold text-forest-950">
+                      What this covers
+                    </h3>
+                    <p className="mt-1.5 text-[0.76rem] leading-relaxed text-ink-500">
+                      {consultingProfile.tagline}
+                    </p>
+                  </div>
+
+                  <div className="mt-4">
+                    <h3 className="text-[0.82rem] font-semibold text-forest-950">
+                      Languages
+                    </h3>
+                    <p className="mt-1.5 text-[0.76rem] leading-relaxed text-ink-500">
+                      {consultingProfile.languages.join(" · ")}
+                    </p>
+                  </div>
                 </div>
-              ))}
-            </dl>
+              </aside>
+            </div>
           </div>
         </section>
 
         <Services />
 
-        <section className="relative overflow-hidden bg-cream-100 py-16 sm:py-20 lg:py-24">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_88%_8%,rgba(201,169,112,0.13),transparent_30%),radial-gradient(circle_at_6%_86%,rgba(63,143,108,0.07),transparent_34%)]"
-          />
+        {/* The consultation */}
+        <section id="consultation" className="relative">
+          <div className={`${shell} py-14 sm:py-16`}>
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-gold-600">
+                The consultation
+              </p>
+              <h2 className="mt-2 font-display text-[clamp(2.1rem,4vw,3rem)] leading-[1.02] tracking-[-0.01em] text-forest-950">
+                A reading of the whole situation, not one corner of it.
+              </h2>
+              <p className="mt-3 text-[0.9rem] leading-relaxed text-ink-500">
+                Astrology, numerology, Vastu and energy work are read together,
+                so the guidance can meet the life you are actually living.
+              </p>
+            </div>
 
-          <div className="container-page relative">
-            <SectionIntro
-              eyebrow="The consultation"
-              title="A reading of the whole situation, not one corner of it."
-              description="Astrology, numerology, Vastu and energy work are read together, so the guidance can meet the life you are actually living."
-            />
-
-            <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-16">
-              <article className="space-y-14">
-                <section aria-labelledby="about-heading">
-                  <p className="eyebrow text-gold-600">About</p>
-                  <h2
+            <div className="mt-10 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+              <article className={`${card} p-6 sm:p-9`}>
+                <section
+                  aria-labelledby="about-heading"
+                  className="first:mt-0"
+                >
+                  <p className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-gold-600">
+                    About
+                  </p>
+                  <h3
                     id="about-heading"
-                    className="mt-3 font-display text-[clamp(2rem,3.4vw,2.8rem)] leading-[1.03] tracking-[-0.01em] text-forest-950"
+                    className="mt-2 font-display text-[clamp(1.75rem,2.8vw,2.15rem)] leading-[1.05] text-forest-950"
                   >
                     Guidance that begins with your situation.
-                  </h2>
-                  <Rule />
-
-                  <div className="mt-6 space-y-4">
+                  </h3>
+                  <div className="mt-4 space-y-3 text-[0.86rem] leading-relaxed text-ink-700">
                     {consultingProfile.about.map((paragraph) => (
-                      <p
-                        key={paragraph}
-                        className="max-w-2xl text-[0.94rem] leading-relaxed text-ink-700"
-                      >
-                        {paragraph}
-                      </p>
+                      <p key={paragraph}>{paragraph}</p>
                     ))}
-                    <p className="max-w-2xl text-[0.94rem] leading-relaxed text-ink-700">
+                    <p>
                       His work has been recognised at the Iconic Peace Award
                       Council and on the Astro Mahesh Conclave stage, with
                       studio visits from celebrity guests.
@@ -327,163 +403,158 @@ export default async function ConsultationsPage() {
                   </div>
                 </section>
 
-                <section aria-labelledby="recognition-heading">
-                  <p className="eyebrow text-gold-600">Recognition & events</p>
-                  <h2
+                <section
+                  aria-labelledby="recognition-heading"
+                  className="mt-9 border-t border-cream-200 pt-8"
+                >
+                  <p className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-gold-600">
+                    Recognition &amp; events
+                  </p>
+                  <h3
                     id="recognition-heading"
-                    className="mt-3 font-display text-[clamp(2rem,3.4vw,2.8rem)] leading-[1.03] tracking-[-0.01em] text-forest-950"
+                    className="mt-2 font-display text-[clamp(1.75rem,2.8vw,2.15rem)] leading-[1.05] text-forest-950"
                   >
                     The work, in the room.
-                  </h2>
-                  <Rule />
-
-                  <p className="mt-5 max-w-2xl text-[0.94rem] leading-relaxed text-ink-700">
+                  </h3>
+                  <p className="mt-3 max-w-2xl text-[0.86rem] leading-relaxed text-ink-700">
                     Awards, stages and studio visits — a few moments from the
                     practice, with the people who have shared the room.
                   </p>
-
-                  <div className="mt-7">
+                  <div className="mt-5">
                     <RecognitionGrid dense />
                   </div>
                 </section>
 
                 <section
                   aria-labelledby="numerology-heading"
-                  className="border-t border-cream-300 pt-10"
+                  className="mt-9 border-t border-cream-200 pt-8"
                 >
-                  <div className="flex items-start gap-4">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center border border-gold-500/35 text-gold-600">
-                      <Hash className="h-5 w-5" />
+                  <div className="flex items-center gap-3">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-cream-300 text-gold-600">
+                      <Hash className="h-4 w-4" />
                     </span>
-                    <div>
-                      <p className="eyebrow text-gold-600">
-                        Speciality · Numbers
-                      </p>
-                      <h2
-                        id="numerology-heading"
-                        className="mt-2 font-display text-[clamp(1.9rem,3.2vw,2.6rem)] leading-[1.03] tracking-[-0.01em] text-forest-950"
-                      >
-                        {consultingProfile.numerology.title}
-                      </h2>
-                    </div>
+                    <p className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-gold-600">
+                      Speciality · Numbers
+                    </p>
                   </div>
-
-                  <p className="mt-5 max-w-2xl text-[0.94rem] leading-relaxed text-ink-700">
+                  <h3
+                    id="numerology-heading"
+                    className="mt-3 font-display text-[clamp(1.75rem,2.8vw,2.15rem)] leading-[1.05] text-forest-950"
+                  >
+                    {consultingProfile.numerology.title}
+                  </h3>
+                  <p className="mt-3 max-w-2xl text-[0.86rem] leading-relaxed text-ink-700">
                     {consultingProfile.numerology.intro}
                   </p>
-                  <p className="mt-4 text-[0.82rem] font-semibold uppercase tracking-[0.1em] text-forest-950">
+                  <p className="mt-4 text-[0.78rem] font-semibold uppercase tracking-[0.1em] text-forest-950">
                     {consultingProfile.numerology.lead}
                   </p>
-
-                  <ul className="mt-5 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
+                  <ul className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
                     {consultingProfile.numerology.items.map((item) => (
                       <li
                         key={item}
-                        className="flex gap-2.5 text-[0.86rem] leading-relaxed text-ink-700"
+                        className="flex gap-2.5 text-[0.84rem] leading-relaxed text-ink-700"
                       >
-                        <span
-                          aria-hidden
-                          className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rotate-45 border border-gold-500/70"
-                        />
+                        <Dot />
                         {item}
                       </li>
                     ))}
                   </ul>
-
-                  <p className="mt-6 max-w-2xl border-l border-gold-500/50 pl-5 text-[0.86rem] leading-relaxed text-ink-500">
+                  <p className="mt-5 max-w-2xl border-l-2 border-gold-500/50 pl-4 text-[0.82rem] leading-relaxed text-ink-500">
                     {consultingProfile.numerology.note}
                   </p>
                 </section>
 
-                <div className="grid gap-4 md:grid-cols-2">
-                  <section
-                    aria-labelledby="astrology-heading"
-                    className="border border-cream-300 bg-cream-50 p-6 sm:p-7"
-                  >
-                    <Sun className="h-6 w-6 text-gold-600" />
-                    <h2
-                      id="astrology-heading"
-                      className="mt-4 font-display text-[1.9rem] leading-tight text-forest-950"
-                    >
-                      {consultingProfile.astrology.title}
-                    </h2>
-                    <p className="mt-2 text-[0.84rem] leading-relaxed text-ink-500">
-                      {consultingProfile.astrology.intro}
-                    </p>
-                    <ul className="mt-5 space-y-2.5 border-t border-cream-300 pt-5">
-                      {consultingProfile.astrology.items.map((item) => (
-                        <li
-                          key={item}
-                          className="flex gap-2.5 text-[0.84rem] leading-relaxed text-ink-700"
-                        >
-                          <span
-                            aria-hidden
-                            className="mt-[0.4rem] h-1 w-1 shrink-0 rotate-45 bg-gold-500/75"
-                          />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
+                <section
+                  aria-label="Astrology and Vastu"
+                  className="mt-9 border-t border-cream-200 pt-8"
+                >
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <div className="rounded-xl border border-cream-200 bg-cream-100 p-5">
+                      <Sun className="h-5 w-5 text-gold-600" />
+                      <h3 className="mt-3 font-display text-[1.55rem] leading-tight text-forest-950">
+                        {consultingProfile.astrology.title}
+                      </h3>
+                      <p className="mt-2 text-[0.82rem] leading-relaxed text-ink-500">
+                        {consultingProfile.astrology.intro}
+                      </p>
+                      <ul className="mt-4 space-y-2 border-t border-cream-300 pt-4">
+                        {consultingProfile.astrology.items.map((item) => (
+                          <li
+                            key={item}
+                            className="flex gap-2.5 text-[0.82rem] leading-relaxed text-ink-700"
+                          >
+                            <span
+                              aria-hidden
+                              className="mt-[0.42rem] h-1.5 w-1.5 shrink-0 rotate-45 border border-gold-500/70"
+                            />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
 
-                  <section
-                    aria-labelledby="vastu-heading"
-                    className="border border-cream-300 bg-cream-50 p-6 sm:p-7"
-                  >
-                    <Compass className="h-6 w-6 text-gold-600" />
-                    <h2
-                      id="vastu-heading"
-                      className="mt-4 font-display text-[1.9rem] leading-tight text-forest-950"
-                    >
-                      {consultingProfile.vastu.title}
-                    </h2>
-                    <p className="mt-2 text-[0.84rem] leading-relaxed text-ink-500">
-                      {consultingProfile.vastu.intro}
-                    </p>
-                    <ul className="mt-5 space-y-2.5 border-t border-cream-300 pt-5">
-                      {consultingProfile.vastu.items.map((item) => (
-                        <li
-                          key={item}
-                          className="flex gap-2.5 text-[0.84rem] leading-relaxed text-ink-700"
-                        >
-                          <span
-                            aria-hidden
-                            className="mt-[0.4rem] h-1 w-1 shrink-0 rotate-45 bg-gold-500/75"
-                          />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                </div>
+                    <div className="rounded-xl border border-cream-200 bg-cream-100 p-5">
+                      <Compass className="h-5 w-5 text-gold-600" />
+                      <h3 className="mt-3 font-display text-[1.55rem] leading-tight text-forest-950">
+                        {consultingProfile.vastu.title}
+                      </h3>
+                      <p className="mt-2 text-[0.82rem] leading-relaxed text-ink-500">
+                        {consultingProfile.vastu.intro}
+                      </p>
+                      <ul className="mt-4 space-y-2 border-t border-cream-300 pt-4">
+                        {consultingProfile.vastu.items.map((item) => (
+                          <li
+                            key={item}
+                            className="flex gap-2.5 text-[0.82rem] leading-relaxed text-ink-700"
+                          >
+                            <span
+                              aria-hidden
+                              className="mt-[0.42rem] h-1.5 w-1.5 shrink-0 rotate-45 border border-gold-500/70"
+                            />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </section>
 
-                <section aria-labelledby="spiritual-heading">
-                  <p className="eyebrow text-gold-600">Energy & spiritual care</p>
-                  <h2
+                <section
+                  aria-labelledby="spiritual-heading"
+                  className="mt-9 border-t border-cream-200 pt-8"
+                >
+                  <p className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-gold-600">
+                    Energy &amp; spiritual care
+                  </p>
+                  <h3
                     id="spiritual-heading"
-                    className="mt-3 font-display text-[clamp(2rem,3.4vw,2.8rem)] leading-[1.03] tracking-[-0.01em] text-forest-950"
+                    className="mt-2 font-display text-[clamp(1.75rem,2.8vw,2.15rem)] leading-[1.05] text-forest-950"
                   >
                     The quieter work.
-                  </h2>
-                  <Rule />
+                  </h3>
 
-                  <div className="mt-6 grid gap-px border border-cream-300 bg-cream-300 sm:grid-cols-2">
+                  <div className="mt-5 grid gap-4 sm:grid-cols-2">
                     {consultingProfile.spiritual.map((item, index) => (
                       <article
                         key={item.title}
-                        className="bg-cream-50 p-6 transition-colors hover:bg-cream-100"
+                        className={`rounded-xl border border-cream-200 bg-cream-100 p-5 ${
+                          index === consultingProfile.spiritual.length - 1
+                            ? "sm:col-span-2"
+                            : ""
+                        }`}
                       >
                         <span className="text-[0.58rem] font-semibold tabular-nums tracking-[0.16em] text-gold-600">
                           {String(index + 1).padStart(2, "0")}
                         </span>
-                        <h3 className="mt-3 font-display text-[1.45rem] leading-tight text-forest-950">
+                        <h4 className="mt-2 font-display text-[1.35rem] leading-tight text-forest-950">
                           {item.title}
-                        </h3>
-                        <div className="mt-3 space-y-3">
+                        </h4>
+                        <div className="mt-2 space-y-2">
                           {item.paragraphs.map((paragraph) => (
                             <p
                               key={paragraph}
-                              className="text-[0.82rem] leading-relaxed text-ink-500"
+                              className="text-[0.8rem] leading-relaxed text-ink-500"
                             >
                               {paragraph}
                             </p>
@@ -496,56 +567,48 @@ export default async function ConsultationsPage() {
 
                 <section
                   aria-labelledby="why-heading"
-                  className="relative overflow-hidden border border-forest-800 bg-forest-950 p-7 text-cream-50 sm:p-9"
+                  className="mt-9 border-t border-cream-200 pt-8"
                 >
-                  <div
-                    aria-hidden
-                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_88%_10%,rgba(224,199,149,0.14),transparent_38%)]"
-                  />
-                  <ZodiacWheel className="pointer-events-none absolute -bottom-28 -right-20 h-72 w-72 text-gold-300/10" />
-
-                  <div className="relative">
-                    <p className="eyebrow text-gold-300/80">Why consult</p>
-                    <h2
-                      id="why-heading"
-                      className="mt-3 max-w-lg font-display text-[clamp(1.9rem,3.2vw,2.6rem)] leading-[1.03] text-cream-50"
-                    >
-                      Why consult with Chandan Girdhar?
-                    </h2>
-                    <Rule tone="dark" />
-
-                    <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-                      {consultingProfile.why.map((item) => (
-                        <li
-                          key={item}
-                          className="flex gap-2.5 text-[0.86rem] leading-relaxed text-cream-50/70"
-                        >
-                          <span
-                            aria-hidden
-                            className="mt-[0.4rem] h-1.5 w-1.5 shrink-0 rotate-45 border border-gold-300/70"
-                          />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  <p className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-gold-600">
+                    Why consult
+                  </p>
+                  <h3
+                    id="why-heading"
+                    className="mt-2 font-display text-[clamp(1.75rem,2.8vw,2.15rem)] leading-[1.05] text-forest-950"
+                  >
+                    Why consult with Chandan Girdhar?
+                  </h3>
+                  <ul className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+                    {consultingProfile.why.map((item) => (
+                      <li
+                        key={item}
+                        className="flex gap-2.5 text-[0.84rem] leading-relaxed text-ink-700"
+                      >
+                        <Dot />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
                 </section>
 
-                <section aria-labelledby="languages-heading">
-                  <p className="eyebrow text-gold-600">Languages</p>
-                  <h2
+                <section
+                  aria-labelledby="languages-heading"
+                  className="mt-9 border-t border-cream-200 pt-8"
+                >
+                  <p className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-gold-600">
+                    Languages
+                  </p>
+                  <h3
                     id="languages-heading"
-                    className="mt-3 font-display text-[clamp(1.9rem,3.2vw,2.6rem)] leading-[1.03] tracking-[-0.01em] text-forest-950"
+                    className="mt-2 font-display text-[clamp(1.75rem,2.8vw,2.15rem)] leading-[1.05] text-forest-950"
                   >
                     Consultations available in
-                  </h2>
-                  <Rule />
-
-                  <ul className="mt-5 flex flex-wrap gap-2">
+                  </h3>
+                  <ul className="mt-4 flex flex-wrap gap-2">
                     {consultingProfile.languages.map((language) => (
                       <li
                         key={language}
-                        className="border border-cream-300 bg-cream-50 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.1em] text-forest-950"
+                        className="rounded-full border border-cream-300 bg-cream-100 px-3.5 py-1.5 text-[0.74rem] font-semibold text-forest-950"
                       >
                         {language}
                       </li>
@@ -555,44 +618,39 @@ export default async function ConsultationsPage() {
 
                 <section
                   aria-labelledby="approach-heading"
-                  className="border-t border-cream-300 pt-10"
+                  className="mt-9 border-t border-cream-200 pt-8"
                 >
-                  <p className="eyebrow text-gold-600">A personal approach</p>
-                  <h2
+                  <p className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-gold-600">
+                    A personal approach
+                  </p>
+                  <h3
                     id="approach-heading"
-                    className="mt-3 font-display text-[clamp(2rem,3.4vw,2.8rem)] leading-[1.03] tracking-[-0.01em] text-forest-950"
+                    className="mt-2 font-display text-[clamp(1.75rem,2.8vw,2.15rem)] leading-[1.05] text-forest-950"
                   >
-                    Every person, every name, every number is different.
-                  </h2>
-                  <Rule />
-
-                  <div className="mt-6 space-y-4">
+                    Every person, every name and every number is different.
+                  </h3>
+                  <div className="mt-4 space-y-3 text-[0.86rem] leading-relaxed text-ink-700">
                     {consultingProfile.approach.map((paragraph) => (
-                      <p
-                        key={paragraph}
-                        className="max-w-2xl text-[0.94rem] leading-relaxed text-ink-700"
-                      >
-                        {paragraph}
-                      </p>
+                      <p key={paragraph}>{paragraph}</p>
                     ))}
                   </div>
 
-                  <div className="mt-8 flex items-start gap-5 border border-cream-300 bg-cream-50 p-6">
+                  <div className="mt-6 flex items-start gap-4 rounded-xl border border-cream-200 bg-cream-100 p-5">
                     <Image
                       src={images.mark}
                       alt=""
                       width={320}
                       height={210}
-                      className="hidden h-12 w-auto shrink-0 object-contain sm:block"
+                      className="hidden h-11 w-auto shrink-0 object-contain sm:block"
                     />
                     <div>
-                      <p className="font-display text-2xl leading-none text-forest-950">
+                      <p className="font-display text-xl leading-none text-forest-950">
                         {consultingProfile.signature.name}
                       </p>
-                      <p className="mt-2 text-[0.62rem] font-semibold uppercase leading-relaxed tracking-[0.12em] text-gold-600">
+                      <p className="mt-2 text-[0.6rem] font-semibold uppercase leading-relaxed tracking-[0.12em] text-gold-600">
                         {consultingProfile.signature.line}
                       </p>
-                      <p className="mt-3 text-[0.8rem] leading-relaxed text-ink-500">
+                      <p className="mt-2 text-[0.78rem] leading-relaxed text-ink-500">
                         {consultingProfile.signature.note}
                       </p>
                     </div>
@@ -600,10 +658,12 @@ export default async function ConsultationsPage() {
                 </section>
               </article>
 
-              <aside className="space-y-5">
-                <div className="border border-cream-300 bg-cream-50 p-6">
-                  <p className="eyebrow text-gold-600">Specialties</p>
-                  <ul className="mt-4 divide-y divide-cream-300">
+              <aside className="space-y-5 lg:sticky lg:top-24">
+                <div className={`${card} p-6`}>
+                  <h2 className="font-display text-[1.55rem] leading-none text-forest-950">
+                    Specialties
+                  </h2>
+                  <ul className="mt-4 divide-y divide-cream-200">
                     {consultingProfile.specialties.map((specialty, index) => {
                       const Icon = specialtyIcons[index] ?? Sparkle;
 
@@ -612,7 +672,9 @@ export default async function ConsultationsPage() {
                           key={specialty.title}
                           className="flex gap-3 py-3.5 first:pt-0 last:pb-0"
                         >
-                          <Icon className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" />
+                          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-cream-300 text-gold-600">
+                            <Icon className="h-4 w-4" />
+                          </span>
                           <div>
                             <p className="text-[0.8rem] font-semibold leading-snug text-forest-950">
                               {specialty.title}
@@ -627,113 +689,207 @@ export default async function ConsultationsPage() {
                   </ul>
                 </div>
 
-                <div className="border border-cream-300 bg-cream-100 p-6 text-center">
+                <div className={`${card} p-6 text-center`}>
                   <Image
                     src={images.logo}
                     alt="Satva Vastu Studio"
                     width={1881}
                     height={836}
-                    className="mx-auto h-14 w-auto"
+                    className="mx-auto h-12 w-auto"
                   />
-                  <p className="mt-4 text-[0.58rem] font-semibold uppercase tracking-[0.18em] text-ink-500">
+                  <p className="mt-4 text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-ink-500">
                     {contact.studio} · {contact.location}
                   </p>
-                  <Link
-                    href="/#shop"
-                    className="mt-4 inline-flex min-h-9 items-center gap-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-forest-950 transition-colors hover:text-gold-600"
-                  >
-                    Explore the bracelets
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
+                  <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[0.72rem] font-semibold text-forest-950">
+                    <a
+                      href={studioHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-gold-500/60 underline-offset-4 transition-colors hover:decoration-gold-500"
+                    >
+                      WhatsApp
+                    </a>
+                    <Link
+                      href="/#shop"
+                      className="inline-flex items-center gap-1 underline decoration-gold-500/60 underline-offset-4 transition-colors hover:decoration-gold-500"
+                    >
+                      Explore the bracelets
+                      <ArrowUpRight className="h-3 w-3" />
+                    </Link>
+                  </div>
                 </div>
               </aside>
             </div>
           </div>
         </section>
 
-        <section
-          id="testimonials"
-          className="relative overflow-hidden border-t border-cream-300 bg-cream-50 py-16 sm:py-20"
-        >
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_10%_20%,rgba(201,169,112,0.1),transparent_30%)]"
-          />
-
-          <div className="container-page relative">
-            <div className="flex flex-col gap-7 md:flex-row md:items-end md:justify-between">
-              <div>
-                <div className="flex items-center gap-3">
-                  <span aria-hidden className="h-px w-8 bg-gold-500/45" />
-                  <p className="eyebrow text-ink-500">Client testimonials</p>
-                </div>
-                <h2 className="mt-4 max-w-xl font-display text-[clamp(2.2rem,4vw,3.2rem)] leading-[1.02] tracking-[-0.01em] text-forest-950">
-                  Real feedback from people who consulted with Chandan Girdhar.
-                </h2>
-              </div>
-
-              <div className="flex items-center gap-5 border border-cream-300 bg-cream-100 px-5 py-4">
-                <p className="font-display text-4xl leading-none text-forest-950">
-                  {consultingProfile.rating}
-                </p>
-                <div>
-                  <p
-                    aria-hidden
-                    className="text-[0.7rem] tracking-[0.12em] text-gold-600"
-                  >
-                    ★★★★★
-                  </p>
-                  <p className="mt-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.12em] text-ink-500">
-                    {consultingProfile.reviews} reviews ·{" "}
-                    {consultingProfile.consultationCount} consultations
-                  </p>
-                </div>
-              </div>
+        {/* Testimonials */}
+        <section id="testimonials" className="bg-cream-50 py-14 sm:py-16">
+          <div className={shell}>
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-gold-600">
+                Client testimonials
+              </p>
+              <h2 className="mt-2 font-display text-[clamp(2rem,3.6vw,2.75rem)] leading-[1.04] tracking-[-0.01em] text-forest-950">
+                Real feedback from people who consulted with Chandan Girdhar.
+              </h2>
+              <p className="mt-3 text-[0.86rem] leading-relaxed text-ink-500">
+                {consultingProfile.rating} rating · {consultingProfile.reviews}{" "}
+                reviews · {consultingProfile.consultationCount} consultations
+              </p>
             </div>
 
-            <ul className="mt-10 grid gap-4 md:grid-cols-3">
+            <ul className="mt-8 grid gap-4 md:grid-cols-3">
               {consultingProfile.testimonials.map((testimonial) => (
                 <li
                   key={testimonial.name}
-                  className="flex h-full flex-col border border-cream-300 bg-cream-100 p-6 transition-colors hover:border-forest-950/20"
+                  className={`${card} flex h-full flex-col p-5`}
                 >
-                  <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-forest-950 font-display text-lg text-gold-100">
+                      {testimonial.initials}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[0.86rem] font-semibold text-forest-950">
+                        {testimonial.name}
+                      </p>
+                      <p className="mt-0.5 text-[0.68rem] text-ink-500">
+                        {testimonial.meta}
+                      </p>
+                    </div>
                     <span
                       aria-hidden
-                      className="text-[0.68rem] tracking-[0.12em] text-gold-600"
+                      className="ml-auto text-[0.62rem] tracking-[0.08em] text-gold-600"
                     >
                       ★★★★★
                     </span>
-                    <span className="text-[0.52rem] font-semibold uppercase tracking-[0.13em] text-ink-500/75">
-                      {testimonial.meta}
-                    </span>
                   </div>
-
-                  <blockquote className="mt-5 flex-1">
-                    <p className="font-display text-[1.18rem] leading-[1.45] text-forest-950">
+                  <blockquote className="mt-4 flex-1">
+                    <p className="text-[0.86rem] leading-relaxed text-ink-700">
                       “{testimonial.quote}”
                     </p>
                   </blockquote>
-
-                  <footer className="mt-6 flex items-center gap-3 border-t border-cream-300 pt-4">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-gold-500/40 bg-gold-300/15 text-[0.6rem] font-semibold text-gold-600">
-                      {testimonial.initials}
-                    </span>
-                    <div>
-                      <p className="text-[0.78rem] font-semibold text-forest-950">
-                        {testimonial.name}
-                      </p>
-                      <p className="mt-0.5 text-[0.52rem] font-semibold uppercase tracking-[0.14em] text-ink-500">
-                        Consulted Chandan Girdhar
-                      </p>
-                    </div>
-                  </footer>
+                  <p className="mt-4 border-t border-cream-200 pt-3 text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-ink-500">
+                    Consulted Chandan Girdhar
+                  </p>
                 </li>
               ))}
             </ul>
+
+            <div className="mt-8 text-center">
+              <p className="text-[0.78rem] text-ink-500">
+                Private, one-to-one consultations in{" "}
+                {consultingProfile.languages.join(", ")}.
+              </p>
+              <a
+                href={payments.consultation}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-forest-950 px-6 py-3 text-[0.86rem] font-semibold text-cream-50 transition-colors hover:bg-forest-800"
+              >
+                Book a private consultation ·{" "}
+                {formatPrice(consultingProfile.price)}
+                <ArrowUpRight className="h-4 w-4 text-gold-200" />
+              </a>
+            </div>
           </div>
         </section>
 
+        {/* Before you book */}
+        <section aria-labelledby="before-heading" className="py-12 sm:py-14">
+          <div className={shell}>
+            <div className={`${card} px-6 py-8 sm:px-9`}>
+              <h2
+                id="before-heading"
+                className="font-display text-[1.8rem] leading-tight text-forest-950"
+              >
+                Before you book
+              </h2>
+              <div className="mt-5 space-y-3 text-[0.8rem] leading-relaxed text-ink-500">
+                <p>
+                  <strong className="font-semibold text-forest-950">
+                    Consultation and fee.
+                  </strong>{" "}
+                  A private {consultingProfile.duration} online consultation,
+                  starting at {formatPrice(consultingProfile.price)} including
+                  GST. Sessions are confirmed after payment — secure checkout
+                  on{" "}
+                  <a
+                    href={payments.consultation}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-forest-950 underline decoration-gold-500/60 underline-offset-2 transition-colors hover:decoration-gold-500"
+                  >
+                    Razorpay
+                  </a>
+                  .
+                </p>
+                <p>
+                  <strong className="font-semibold text-forest-950">
+                    What&apos;s covered.
+                  </strong>{" "}
+                  Astrology, advanced numerology, Vastu, aura reading and
+                  spiritual guidance.
+                </p>
+                <p>
+                  <strong className="font-semibold text-forest-950">
+                    Languages.
+                  </strong>{" "}
+                  Consultations available in{" "}
+                  {consultingProfile.languages.join(", ")}.
+                </p>
+                <p>
+                  <strong className="font-semibold text-forest-950">
+                    Not sure which session.
+                  </strong>{" "}
+                  Tell Chandan what you are carrying. He will point you to the
+                  session that fits, without a sales script.{" "}
+                  <a
+                    href={askHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-forest-950 underline decoration-gold-500/60 underline-offset-2 transition-colors hover:decoration-gold-500"
+                  >
+                    Ask on WhatsApp
+                  </a>
+                  .
+                </p>
+                <p>
+                  <strong className="font-semibold text-forest-950">
+                    International.
+                  </strong>{" "}
+                  Consultations available internationally.
+                </p>
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-cream-200 pt-4 text-[0.72rem] text-ink-500">
+                <Link
+                  href="/"
+                  className="underline decoration-gold-500/50 underline-offset-4 transition-colors hover:text-forest-950"
+                >
+                  BrahmKawach
+                </Link>
+                <Link
+                  href="/#shop"
+                  className="underline decoration-gold-500/50 underline-offset-4 transition-colors hover:text-forest-950"
+                >
+                  Bracelets
+                </Link>
+                <a
+                  href={studioHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-gold-500/50 underline-offset-4 transition-colors hover:text-forest-950"
+                >
+                  Contact
+                </a>
+                <span className="sm:ml-auto">
+                  {contact.studio} · {contact.location}
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
 
       <SiteFooter year={year} />

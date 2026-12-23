@@ -15,7 +15,7 @@ export function RecognitionGrid({ dense = false }: { dense?: boolean }) {
       {recognition.map((moment) => (
         <li
           key={moment.title}
-          className="group flex h-full flex-col border border-cream-300 bg-cream-50 transition-colors duration-300 hover:border-forest-950/30"
+          className="group flex h-full flex-col overflow-hidden rounded-xl border border-cream-300 bg-cream-50 shadow-[0_1px_2px_rgba(16,37,26,0.03)] transition-colors duration-300 hover:border-forest-950/30"
         >
           <div className="relative aspect-[4/5] overflow-hidden bg-forest-900">
             <Media
